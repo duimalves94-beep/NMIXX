@@ -98,7 +98,9 @@
     const cover = STAGE_COVER[album.id];
     if (cover) {
       root.classList.add("has-stage");
-      stageEl.style.backgroundImage = 'url("' + cover + '")';
+      const coverUrl =
+        typeof assetUrl === "function" ? assetUrl(cover) : cover;
+      stageEl.style.backgroundImage = 'url("' + coverUrl + '")';
     } else {
       root.classList.remove("has-stage");
       stageEl.style.backgroundImage = "";
@@ -111,13 +113,14 @@
           typeof memberPhotoPath === "function"
             ? memberPhotoPath(m.id, album.id)
             : "assets/members/" + m.id + ".jpg";
+        const url = typeof assetUrl === "function" ? assetUrl(src) : src;
         return (
           '<figure class="album-load-card">' +
           '<img src="' +
-          src +
+          url +
           '" alt="' +
           m.name +
-          '" />' +
+          '" loading="lazy" />' +
           "<span>" +
           m.name +
           "</span></figure>"

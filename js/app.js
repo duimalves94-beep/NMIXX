@@ -660,19 +660,41 @@
     rail.querySelectorAll(".member-tile").forEach(function (btn) {
       const member = MEMBERS.find((m) => m.id === btn.dataset.id);
       if (!member) return;
-      const img = btn.querySelector(".tile-photo");
-      if (!img) return;
+      let img = btn.querySelector(".tile-photo");
+      if (!img) {
+        img = document.createElement("img");
+        img.className = "tile-photo";
+        img.loading = "lazy";
+        const swatch = btn.querySelector(".tile-swatch");
+        if (swatch && swatch.nextSibling) {
+          btn.insertBefore(img, swatch.nextSibling);
+        } else {
+          btn.appendChild(img);
+        }
+      }
       const next = photoForMember(member);
-      if (img.getAttribute("src") === next) return;
       btn.classList.remove("has-photo");
-      img.onload = function () {
-        btn.classList.add("has-photo");
-      };
-      img.onerror = function () {
-        btn.classList.remove("has-photo");
-      };
       img.alt = member.name + " · " + creditForActiveEra();
-      img.src = next;
+      if (typeof setAssetSrc === "function") {
+        setAssetSrc(
+          img,
+          next,
+          function () {
+            btn.classList.add("has-photo");
+          },
+          function () {
+            btn.classList.remove("has-photo");
+          }
+        );
+      } else {
+        img.onload = function () {
+          btn.classList.add("has-photo");
+        };
+        img.onerror = function () {
+          btn.classList.remove("has-photo");
+        };
+        img.src = next;
+      }
     });
     if (activeId) {
       const member = MEMBERS.find((m) => m.id === activeId);
@@ -739,13 +761,14 @@
               typeof memberPhotoPath === "function"
                 ? memberPhotoPath(mid, albumId)
                 : "assets/members/" + mid + ".jpg";
+            const url = typeof assetUrl === "function" ? assetUrl(src) : src;
             return (
               '<figure class="voyage-focal-card" role="listitem">' +
               '<img src="' +
-              src +
+              url +
               '" alt="' +
               memberNameById(mid) +
-              '" loading="lazy" />' +
+              '" loading="lazy" decoding="async" />' +
               "<figcaption><strong>" +
               memberNameById(mid) +
               "</strong>" +
@@ -760,10 +783,10 @@
     const artHtml = stop.image
       ? '<figure class="voyage-art">' +
         '<img src="' +
-        stop.image +
+        (typeof assetUrl === "function" ? assetUrl(stop.image) : stop.image) +
         '" alt="' +
         name +
-        '" loading="lazy" />' +
+        '" loading="lazy" decoding="async" />' +
         (caption
           ? '<figcaption class="voyage-art-caption">' + caption + "</figcaption>"
           : "") +
@@ -1415,30 +1438,43 @@
       btn.style.animation =
         "riseIn 0.7s var(--ease) " + 0.05 * index + "s both";
       const photo = photoForMember(m);
+      const displayName =
+        lang === "zh" ? m.nameZh || m.name : m.name;
       btn.innerHTML =
         '<span class="tile-swatch" aria-hidden="true"></span>' +
-        '<img class="tile-photo" src="' +
-        photo +
-        '" alt="' +
-        m.name +
+        '<img class="tile-photo" alt="' +
+        displayName +
         " · " +
         creditForActiveEra() +
-        '" loading="lazy" />' +
+        '" loading="lazy" decoding="async" />' +
         '<span class="tile-initial" aria-hidden="true">' +
-        m.name.charAt(0) +
+        (lang === "zh" && m.nameZh ? m.nameZh.charAt(0) : m.name.charAt(0)) +
         "</span>" +
         '<span class="tile-meta"><span class="tile-name">' +
-        m.name +
+        displayName +
         '</span><span class="tile-role">' +
         m.positions[0] +
         "</span></span>";
       const img = btn.querySelector(".tile-photo");
-      img.addEventListener("load", () => btn.classList.add("has-photo"));
-      img.addEventListener("error", () => {
-        img.remove();
-        btn.classList.remove("has-photo");
-      });
-      if (img.complete && img.naturalWidth) btn.classList.add("has-photo");
+      if (typeof setAssetSrc === "function") {
+        setAssetSrc(
+          img,
+          photo,
+          function () {
+            btn.classList.add("has-photo");
+          },
+          function () {
+            btn.classList.remove("has-photo");
+          }
+        );
+      } else {
+        img.addEventListener("load", () => btn.classList.add("has-photo"));
+        img.addEventListener("error", () => {
+          btn.classList.remove("has-photo");
+        });
+        img.src = photo;
+        if (img.complete && img.naturalWidth) btn.classList.add("has-photo");
+      }
       btn.addEventListener("click", () => openMember(m.id));
       rail.appendChild(btn);
     });
@@ -1483,18 +1519,33 @@
     panelPhoto.alt = member.name + " — " + credit;
     panelPhoto.hidden = true;
     panelPortrait.classList.remove("has-photo");
-    panelPhoto.onload = () => {
-      panelPhoto.hidden = false;
-      panelPortrait.classList.add("has-photo");
-    };
-    panelPhoto.onerror = () => {
-      panelPhoto.hidden = true;
-      panelPortrait.classList.remove("has-photo");
-    };
-    panelPhoto.src = photoForMember(member);
-    if (panelPhoto.complete && panelPhoto.naturalWidth) {
-      panelPhoto.hidden = false;
-      panelPortrait.classList.add("has-photo");
+    if (typeof setAssetSrc === "function") {
+      setAssetSrc(
+        panelPhoto,
+        photoForMember(member),
+        function () {
+          panelPhoto.hidden = false;
+          panelPortrait.classList.add("has-photo");
+        },
+        function () {
+          panelPhoto.hidden = true;
+          panelPortrait.classList.remove("has-photo");
+        }
+      );
+    } else {
+      panelPhoto.onload = () => {
+        panelPhoto.hidden = false;
+        panelPortrait.classList.add("has-photo");
+      };
+      panelPhoto.onerror = () => {
+        panelPhoto.hidden = true;
+        panelPortrait.classList.remove("has-photo");
+      };
+      panelPhoto.src = photoForMember(member);
+      if (panelPhoto.complete && panelPhoto.naturalWidth) {
+        panelPhoto.hidden = false;
+        panelPortrait.classList.add("has-photo");
+      }
     }
     panelPhotoCredit.textContent = credit;
     renderPanelEras(member);
@@ -1548,7 +1599,12 @@
 
   function openGalleryLightbox(src, caption, name) {
     if (!galleryLightbox || !galleryLightboxImg) return;
-    galleryLightboxImg.src = src;
+    const url = typeof assetUrl === "function" ? assetUrl(src) : src;
+    if (typeof setAssetSrc === "function") {
+      setAssetSrc(galleryLightboxImg, src);
+    } else {
+      galleryLightboxImg.src = url;
+    }
     galleryLightboxImg.alt = name + " — " + caption;
     if (galleryLightboxCap) galleryLightboxCap.textContent = caption;
     galleryLightbox.hidden = false;
@@ -1567,6 +1623,8 @@
     }
     panelGallery.innerHTML = items
       .map(function (item, index) {
+        const url =
+          typeof assetUrl === "function" ? assetUrl(item.src) : item.src;
         return (
           '<button type="button" class="panel-gallery-item" role="listitem" data-index="' +
           index +
@@ -1576,8 +1634,10 @@
           item.short +
           '">' +
           '<img src="' +
+          url +
+          '" alt="" loading="lazy" decoding="async" data-asset-rel="' +
           item.src +
-          '" alt="" loading="lazy" />' +
+          '" />' +
           '<span class="panel-gallery-era">' +
           item.short +
           "</span></button>"
@@ -1586,6 +1646,10 @@
       .join("");
 
     panelGallery.querySelectorAll(".panel-gallery-item").forEach(function (btn) {
+      const img = btn.querySelector("img");
+      if (img && typeof setAssetSrc === "function") {
+        setAssetSrc(img, img.dataset.assetRel || items[Number(btn.dataset.index)].src);
+      }
       btn.addEventListener("click", function () {
         const item = items[Number(btn.dataset.index)];
         if (!item) return;

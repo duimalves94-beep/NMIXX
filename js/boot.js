@@ -220,13 +220,30 @@
     return new Promise(function (resolve) {
       const img = new Image();
       img.decoding = "async";
-      img.onload = function () {
-        resolve({ item: item, canvas: pixelateToCanvas(img) });
+      const rel = "assets/covers/" + item.id + ".jpg";
+      const done = function (canvas) {
+        resolve({ item: item, canvas: canvas });
       };
-      img.onerror = function () {
-        resolve({ item: item, canvas: null });
-      };
-      img.src = "assets/covers/" + item.id + ".jpg";
+      if (typeof setAssetSrc === "function") {
+        setAssetSrc(
+          img,
+          rel,
+          function () {
+            done(pixelateToCanvas(img));
+          },
+          function () {
+            done(null);
+          }
+        );
+      } else {
+        img.onload = function () {
+          done(pixelateToCanvas(img));
+        };
+        img.onerror = function () {
+          done(null);
+        };
+        img.src = rel;
+      }
     });
   }
 
