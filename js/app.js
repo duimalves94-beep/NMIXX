@@ -18,6 +18,12 @@
   const panelBio = document.getElementById("panelBio");
   const panelFacts = document.getElementById("panelFacts");
   const panelMemes = document.getElementById("panelMemes");
+  const panelStages = document.getElementById("panelStages");
+  const panelGallery = document.getElementById("panelGallery");
+  const galleryLightbox = document.getElementById("galleryLightbox");
+  const galleryLightboxImg = document.getElementById("galleryLightboxImg");
+  const galleryLightboxCap = document.getElementById("galleryLightboxCap");
+  const galleryLightboxClose = document.getElementById("galleryLightboxClose");
   const favBtn = document.getElementById("favBtn");
   const favBtnLabel = favBtn.querySelector("[data-i18n]");
   const panelClose = document.getElementById("panelClose");
@@ -56,8 +62,9 @@
   const stageFrame = document.getElementById("stageFrame");
   const stageCaption = document.getElementById("stageCaption");
   const heroCtaStage = document.querySelector('[data-i18n="hero.ctaStage"]');
-  const voyageRoute = document.getElementById("voyageRoute");
+  const voyageMap = document.getElementById("voyageMap");
   const voyagePanel = document.getElementById("voyagePanel");
+  const voyageRoute = voyageMap;
 
   let lang = localStorage.getItem(LANG_KEY) || "zh";
   let filter = "all";
@@ -576,11 +583,13 @@
     albumSwitchBtn.setAttribute("aria-expanded", String(open));
   }
 
-  function selectAlbum(id, scrollToAlbum) {
+  function selectAlbum(id, scrollToAlbum, opts) {
+    opts = opts || {};
     const album = ALBUMS.find((a) => a.id === id);
     if (!album) return;
 
     const changed = !currentAlbum || currentAlbum.id !== album.id;
+    const instant = !!opts.instant;
 
     function commitAlbum() {
       currentAlbum = album;
@@ -596,10 +605,14 @@
       observeTracks();
       loadStage(false);
       refreshMemberPhotos();
+      renderAlbumDossier();
       if (scrollToAlbum) {
         const albumSection = document.getElementById("album");
         if (albumSection) {
-          albumSection.scrollIntoView({ behavior: "auto", block: "start" });
+          albumSection.scrollIntoView({
+            behavior: instant ? "auto" : "auto",
+            block: "start",
+          });
         }
         if (history.replaceState) {
           history.replaceState(null, "", "#album");
@@ -611,19 +624,22 @@
 
     if (!changed) {
       if (scrollToAlbum) {
-        if (typeof window.nmixxSailTo === "function") {
+        if (!instant && typeof window.nmixxSailTo === "function") {
           window.nmixxSailTo("#album");
         } else {
-          document.getElementById("album").scrollIntoView({
-            behavior: "smooth",
-            block: "start",
-          });
+          const albumSection = document.getElementById("album");
+          if (albumSection) {
+            albumSection.scrollIntoView({ behavior: "auto", block: "start" });
+          }
+          if (history.replaceState) {
+            history.replaceState(null, "", "#album");
+          }
         }
       }
       return;
     }
 
-    if (typeof window.nmixxAlbumSwitch === "function") {
+    if (!instant && typeof window.nmixxAlbumSwitch === "function") {
       window.nmixxAlbumSwitch(album, {
         lang: lang,
         members: MEMBERS,
@@ -633,10 +649,12 @@
     }
 
     commitAlbum();
-    if (scrollToAlbum && typeof window.nmixxSailTo === "function") {
+    if (scrollToAlbum && !instant && typeof window.nmixxSailTo === "function") {
       window.nmixxSailTo("#album");
     }
   }
+
+  window.nmixxSelectAlbum = selectAlbum;
 
   function refreshMemberPhotos() {
     rail.querySelectorAll(".member-tile").forEach(function (btn) {
@@ -667,19 +685,35 @@
     return album ? album.short : albumId;
   }
 
+  function memberNameById(id) {
+    const m = MEMBERS.find((x) => x.id === id);
+    if (!m) return id;
+    return lang === "zh" ? m.nameZh || m.name : m.name;
+  }
+
+  function voyageText(dict, fallback) {
+    if (!dict) return fallback || "";
+    if (typeof dict === "string") return dict;
+    return dict[lang] || dict.en || fallback || "";
+  }
+
   function renderVoyagePanel(stop) {
     if (!voyagePanel) return;
+    voyagePanel.classList.toggle("is-open", !!stop);
     if (!stop) {
       voyagePanel.innerHTML =
         '<p class="voyage-panel-placeholder">' + t("voyage.pickStop") + "</p>";
       return;
     }
-    const name = stop.name[lang] || stop.name.en;
-    const caption = stop.caption
-      ? stop.caption[lang] || stop.caption.en
-      : "";
-    const songsHtml = stop.songs
-      .map((song) => {
+    const name = voyageText(stop.name, stop.id);
+    const caption = voyageText(stop.caption);
+    const concept =
+      voyageText(stop.concept) || voyageText(stop.blurb) || "";
+    const songs = Array.isArray(stop.songs) ? stop.songs : [];
+    const albumId =
+      stop.albumId || (songs[0] && songs[0].albumId) || "";
+    const songsHtml = songs
+      .map(function (song) {
         return (
           '<button type="button" class="voyage-song" data-album-id="' +
           song.albumId +
@@ -691,6 +725,38 @@
         );
       })
       .join("");
+
+    const focals = Array.isArray(stop.focalMembers) ? stop.focalMembers : [];
+    const focalHtml = focals.length
+      ? '<p class="voyage-focal-label">' +
+        t("voyage.focalLabel") +
+        '</p><div class="voyage-focal-rail" role="list">' +
+        focals
+          .map(function (f) {
+            const mid = typeof f === "string" ? f : f.id;
+            const role = voyageText(f && f.role);
+            const src =
+              typeof memberPhotoPath === "function"
+                ? memberPhotoPath(mid, albumId)
+                : "assets/members/" + mid + ".jpg";
+            return (
+              '<figure class="voyage-focal-card" role="listitem">' +
+              '<img src="' +
+              src +
+              '" alt="' +
+              memberNameById(mid) +
+              '" loading="lazy" />' +
+              "<figcaption><strong>" +
+              memberNameById(mid) +
+              "</strong>" +
+              (role ? "<span>" + role + "</span>" : "") +
+              "</figcaption></figure>"
+            );
+          })
+          .join("") +
+        "</div>"
+      : "";
+
     const artHtml = stop.image
       ? '<figure class="voyage-art">' +
         '<img src="' +
@@ -703,70 +769,595 @@
           : "") +
         "</figure>"
       : "";
+
     voyagePanel.innerHTML =
+      '<div class="voyage-drawer-scroll">' +
       artHtml +
       '<p class="voyage-panel-key">' +
-      stop.key +
+      (stop.key || "") +
       "</p><h3>" +
       name +
-      '</h3><p class="voyage-panel-style">' +
-      (stop.style[lang] || stop.style.en) +
+      "</h3>" +
+      '<p class="voyage-section-label">' +
+      t("voyage.styleLabel") +
+      '</p><p class="voyage-panel-style">' +
+      voyageText(stop.style) +
+      "</p>" +
+      '<p class="voyage-section-label">' +
+      t("voyage.conceptLabel") +
       '</p><p class="voyage-panel-blurb">' +
-      (stop.blurb[lang] || stop.blurb.en) +
-      '</p><p class="voyage-songs-label">' +
+      concept +
+      "</p>" +
+      focalHtml +
+      '<p class="voyage-songs-label">' +
       t("voyage.songsLabel") +
       '</p><div class="voyage-songs">' +
       songsHtml +
+      "</div>" +
+      (albumId
+        ? '<button type="button" class="btn btn-primary voyage-open-album" data-album-id="' +
+          albumId +
+          '">' +
+          t("voyage.openAlbum") +
+          "</button>"
+        : "") +
       "</div>";
-    voyagePanel.querySelectorAll(".voyage-song").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        selectAlbum(btn.dataset.albumId, true);
+
+    voyagePanel.querySelectorAll(".voyage-song, .voyage-open-album").forEach(
+      function (btn) {
+        btn.addEventListener("click", function () {
+          selectAlbum(btn.dataset.albumId, true);
+        });
+      }
+    );
+  }
+
+  function voyageRoutePolyline(stops) {
+    return stops
+      .map(function (s, i) {
+        const x = s.coords && s.coords.x != null ? s.coords.x : 50;
+        const y = s.coords && s.coords.y != null ? s.coords.y : 40;
+        return (i === 0 ? "M " : "L ") + x + " " + y;
+      })
+      .join(" ");
+  }
+
+  function voyageStops() {
+    const list = window.VOYAGE_STOPS;
+    return Array.isArray(list) ? list : [];
+  }
+
+  function svgEl(tag, attrs) {
+    const el = document.createElementNS("http://www.w3.org/2000/svg", tag);
+    if (attrs) {
+      Object.keys(attrs).forEach(function (key) {
+        el.setAttribute(key, attrs[key]);
       });
+    }
+    return el;
+  }
+
+  function buildVoyageEarth(pathD) {
+    const svg = svgEl("svg", {
+      class: "voyage-earth",
+      viewBox: "0 0 100 70",
+      preserveAspectRatio: "xMidYMid slice",
+      "aria-hidden": "true",
     });
+
+    const defs = svgEl("defs");
+
+    const oceanGrad = svgEl("linearGradient", {
+      id: "voyageOceanGrad",
+      x1: "0%",
+      y1: "0%",
+      x2: "0%",
+      y2: "100%",
+    });
+    oceanGrad.appendChild(
+      svgEl("stop", { offset: "0%", "stop-color": "#0b2740" })
+    );
+    oceanGrad.appendChild(
+      svgEl("stop", { offset: "42%", "stop-color": "#124a6a" })
+    );
+    oceanGrad.appendChild(
+      svgEl("stop", { offset: "100%", "stop-color": "#07182a" })
+    );
+    defs.appendChild(oceanGrad);
+
+    const landGrad = svgEl("linearGradient", {
+      id: "voyageLandGrad",
+      x1: "0%",
+      y1: "0%",
+      x2: "100%",
+      y2: "100%",
+    });
+    landGrad.appendChild(
+      svgEl("stop", { offset: "0%", "stop-color": "#6f9b6a" })
+    );
+    landGrad.appendChild(
+      svgEl("stop", { offset: "45%", "stop-color": "#4d7a58" })
+    );
+    landGrad.appendChild(
+      svgEl("stop", { offset: "100%", "stop-color": "#3a5f4a" })
+    );
+    defs.appendChild(landGrad);
+
+    const desertGrad = svgEl("linearGradient", {
+      id: "voyageDesertGrad",
+      x1: "0%",
+      y1: "0%",
+      x2: "0%",
+      y2: "100%",
+    });
+    desertGrad.appendChild(
+      svgEl("stop", { offset: "0%", "stop-color": "#c4b07a" })
+    );
+    desertGrad.appendChild(
+      svgEl("stop", { offset: "100%", "stop-color": "#9a8458" })
+    );
+    defs.appendChild(desertGrad);
+
+    const iceGrad = svgEl("linearGradient", {
+      id: "voyageIceGrad",
+      x1: "0%",
+      y1: "0%",
+      x2: "0%",
+      y2: "100%",
+    });
+    iceGrad.appendChild(
+      svgEl("stop", { offset: "0%", "stop-color": "#e8f2f8" })
+    );
+    iceGrad.appendChild(
+      svgEl("stop", { offset: "100%", "stop-color": "#b8d0e0" })
+    );
+    defs.appendChild(iceGrad);
+
+    const atmos = svgEl("radialGradient", {
+      id: "voyageAtmos",
+      cx: "50%",
+      cy: "42%",
+      r: "62%",
+    });
+    atmos.appendChild(
+      svgEl("stop", {
+        offset: "0%",
+        "stop-color": "#7ec8e8",
+        "stop-opacity": "0.18",
+      })
+    );
+    atmos.appendChild(
+      svgEl("stop", {
+        offset: "55%",
+        "stop-color": "#1a5070",
+        "stop-opacity": "0.08",
+      })
+    );
+    atmos.appendChild(
+      svgEl("stop", {
+        offset: "100%",
+        "stop-color": "#020810",
+        "stop-opacity": "0.55",
+      })
+    );
+    defs.appendChild(atmos);
+
+    const routeGlow = svgEl("filter", {
+      id: "voyageRouteGlow",
+      x: "-20%",
+      y: "-20%",
+      width: "140%",
+      height: "140%",
+    });
+    routeGlow.appendChild(
+      svgEl("feGaussianBlur", { stdDeviation: "0.45", result: "blur" })
+    );
+    const merge = svgEl("feMerge");
+    merge.appendChild(svgEl("feMergeNode", { in: "blur" }));
+    merge.appendChild(svgEl("feMergeNode", { in: "SourceGraphic" }));
+    routeGlow.appendChild(merge);
+    defs.appendChild(routeGlow);
+
+    const wavePattern = svgEl("pattern", {
+      id: "voyageWaves",
+      width: "8",
+      height: "4",
+      patternUnits: "userSpaceOnUse",
+    });
+    wavePattern.appendChild(
+      svgEl("path", {
+        d: "M0 2 Q2 0 4 2 T8 2",
+        fill: "none",
+        stroke: "rgba(160,220,255,0.07)",
+        "stroke-width": "0.25",
+      })
+    );
+    defs.appendChild(wavePattern);
+
+    svg.appendChild(defs);
+
+    svg.appendChild(
+      svgEl("rect", {
+        class: "voyage-ocean",
+        x: "0",
+        y: "0",
+        width: "100",
+        height: "70",
+        fill: "url(#voyageOceanGrad)",
+      })
+    );
+    svg.appendChild(
+      svgEl("rect", {
+        x: "0",
+        y: "0",
+        width: "100",
+        height: "70",
+        fill: "url(#voyageWaves)",
+        opacity: "0.9",
+      })
+    );
+
+    // Depth bands
+    svg.appendChild(
+      svgEl("ellipse", {
+        class: "voyage-depth",
+        cx: "28",
+        cy: "48",
+        rx: "18",
+        ry: "10",
+        fill: "#0a2a40",
+        opacity: "0.35",
+      })
+    );
+    svg.appendChild(
+      svgEl("ellipse", {
+        class: "voyage-depth",
+        cx: "72",
+        cy: "38",
+        rx: "22",
+        ry: "12",
+        fill: "#0a2a40",
+        opacity: "0.28",
+      })
+    );
+
+    // Graticule
+    const grid = svgEl("g", { class: "voyage-graticule", "aria-hidden": "true" });
+    for (let i = 1; i < 10; i++) {
+      const x = i * 10;
+      grid.appendChild(
+        svgEl("line", {
+          x1: String(x),
+          y1: "0",
+          x2: String(x),
+          y2: "70",
+          stroke: "rgba(180,220,255,0.08)",
+          "stroke-width": "0.12",
+        })
+      );
+    }
+    for (let j = 1; j < 7; j++) {
+      const y = j * 10;
+      grid.appendChild(
+        svgEl("line", {
+          x1: "0",
+          y1: String(y),
+          x2: "100",
+          y2: String(y),
+          stroke: "rgba(180,220,255,0.08)",
+          "stroke-width": "0.12",
+        })
+      );
+    }
+    svg.appendChild(grid);
+
+    // Continents — stylized but recognizable equirectangular silhouettes
+    const continents = [
+      {
+        // North America
+        d: "M8 12 C12 8 16 7 20 9 C24 8 28 10 29 14 C30 18 27 22 24 24 C22 28 18 30 14 28 C10 30 7 26 6 22 C5 18 6 14 8 12 Z M12 28 C14 30 15 34 13 36 C11 35 10 32 12 28 Z",
+        kind: "land",
+      },
+      {
+        // Greenland
+        d: "M28 6 C31 4 34 5 35 8 C34 11 31 12 28 11 C26 9 26 7 28 6 Z",
+        kind: "ice",
+      },
+      {
+        // South America
+        d: "M22 36 C26 34 29 36 30 40 C31 46 28 52 25 56 C22 58 20 54 19 48 C18 42 19 38 22 36 Z",
+        kind: "land",
+      },
+      {
+        // Europe
+        d: "M46 14 C50 12 54 13 56 16 C55 19 52 20 49 19 C47 21 45 19 46 16 Z",
+        kind: "land",
+      },
+      {
+        // Africa
+        d: "M48 22 C54 20 58 24 59 30 C60 38 56 44 52 46 C48 45 46 40 46 34 C45 28 46 24 48 22 Z",
+        kind: "desert",
+      },
+      {
+        // Asia (main mass)
+        d: "M58 10 C66 8 74 9 80 12 C86 14 90 18 91 24 C90 30 84 32 78 30 C74 34 68 34 64 30 C60 28 56 24 56 18 C56 14 56 12 58 10 Z",
+        kind: "land",
+      },
+      {
+        // India subcontinent
+        d: "M72 30 C76 30 78 34 76 38 C74 39 71 36 72 30 Z",
+        kind: "land",
+      },
+      {
+        // SE Asia / Indonesia arc
+        d: "M80 34 C84 33 88 36 86 39 C83 40 80 38 80 34 Z M82 40 C86 40 90 43 88 45 C85 46 81 44 82 40 Z",
+        kind: "land",
+      },
+      {
+        // Japan
+        d: "M90 20 C92 19 93 21 92 23 C91 24 89 22 90 20 Z",
+        kind: "land",
+      },
+      {
+        // Australia
+        d: "M84 46 C90 44 96 47 95 52 C93 56 88 56 84 54 C82 51 82 48 84 46 Z",
+        kind: "desert",
+      },
+      {
+        // Antarctica fringe
+        d: "M10 64 C25 62 40 63 55 62 C70 63 85 62 95 64 L95 70 L5 70 Z",
+        kind: "ice",
+      },
+    ];
+
+    continents.forEach(function (c) {
+      const fill =
+        c.kind === "ice"
+          ? "url(#voyageIceGrad)"
+          : c.kind === "desert"
+            ? "url(#voyageDesertGrad)"
+            : "url(#voyageLandGrad)";
+      svg.appendChild(
+        svgEl("path", {
+          class:
+            "voyage-land" +
+            (c.kind === "ice"
+              ? " voyage-land-ice"
+              : c.kind === "desert"
+                ? " voyage-land-desert"
+                : ""),
+          d: c.d,
+          fill: fill,
+        })
+      );
+    });
+
+    // Soft coast highlight pass
+    continents.forEach(function (c) {
+      if (c.kind === "ice") return;
+      svg.appendChild(
+        svgEl("path", {
+          class: "voyage-coast",
+          d: c.d,
+          fill: "none",
+        })
+      );
+    });
+
+    // City night lights (subtle)
+    const lights = svgEl("g", { class: "voyage-lights" });
+    [
+      [16, 18],
+      [20, 20],
+      [24, 22],
+      [48, 16],
+      [52, 18],
+      [70, 18],
+      [78, 22],
+      [82, 20],
+      [86, 22],
+      [26, 44],
+      [50, 28],
+    ].forEach(function (pt) {
+      lights.appendChild(
+        svgEl("circle", {
+          cx: String(pt[0]),
+          cy: String(pt[1]),
+          r: "0.28",
+          fill: "#ffe9b0",
+          opacity: "0.55",
+        })
+      );
+    });
+    svg.appendChild(lights);
+
+    // Cloud bands
+    const clouds = svgEl("g", { class: "voyage-clouds", opacity: "0.35" });
+    [
+      "M5 20 C12 16 22 18 30 20 C38 22 46 18 55 20",
+      "M40 34 C50 30 62 32 72 30 C80 29 88 32 95 31",
+      "M8 44 C18 40 28 42 38 44",
+    ].forEach(function (d) {
+      clouds.appendChild(
+        svgEl("path", {
+          d: d,
+          fill: "none",
+          stroke: "rgba(230,245,255,0.45)",
+          "stroke-width": "1.8",
+          "stroke-linecap": "round",
+        })
+      );
+    });
+    svg.appendChild(clouds);
+
+    // Route underglow + line
+    svg.appendChild(
+      svgEl("path", {
+        class: "voyage-route-glow",
+        fill: "none",
+        d: pathD,
+        filter: "url(#voyageRouteGlow)",
+      })
+    );
+    svg.appendChild(
+      svgEl("path", {
+        class: "voyage-route-line",
+        fill: "none",
+        d: pathD,
+      })
+    );
+
+    // Atmosphere vignette
+    svg.appendChild(
+      svgEl("rect", {
+        x: "0",
+        y: "0",
+        width: "100",
+        height: "70",
+        fill: "url(#voyageAtmos)",
+        "pointer-events": "none",
+      })
+    );
+
+    return svg;
+  }
+
+  function activateVoyageStop(stopId) {
+    const stops = voyageStops();
+    const stop = stops.find(function (s) {
+      return s.id === stopId;
+    });
+    if (!stop) return;
+    activeVoyageStop = stop.id;
+    if (voyageMap) {
+      voyageMap.querySelectorAll(".voyage-pin").forEach(function (node) {
+        const on = node.dataset.stopId === stop.id;
+        node.classList.toggle("is-active", on);
+        node.setAttribute("aria-pressed", String(on));
+      });
+    }
+    const legend = document.getElementById("voyageLegend");
+    if (legend) {
+      legend.querySelectorAll(".voyage-legend-btn").forEach(function (node) {
+        const on = node.dataset.stopId === stop.id;
+        node.classList.toggle("is-active", on);
+        node.setAttribute("aria-pressed", String(on));
+      });
+    }
+    try {
+      renderVoyagePanel(stop);
+    } catch (panelErr) {
+      console.error("voyage panel failed", panelErr);
+      if (voyagePanel) {
+        voyagePanel.classList.add("is-open");
+        voyagePanel.innerHTML =
+          '<p class="voyage-panel-placeholder">' +
+          voyageText(stop.name, stop.id) +
+          "<br />" +
+          voyageText(stop.style) +
+          "</p>";
+      }
+    }
   }
 
   function renderVoyageMap() {
-    if (!voyageRoute || typeof VOYAGE_STOPS === "undefined") return;
-    voyageRoute.innerHTML = "";
-    VOYAGE_STOPS.forEach((stop) => {
-      const li = document.createElement("li");
-      const btn = document.createElement("button");
-      btn.type = "button";
-      btn.className = "voyage-node";
-      btn.dataset.stopId = stop.id;
-      btn.classList.toggle("is-active", stop.id === activeVoyageStop);
-      btn.setAttribute("aria-pressed", String(stop.id === activeVoyageStop));
-      const thumb = stop.image
-        ? '<span class="voyage-node-thumb" aria-hidden="true" style="background-image:url(\'' +
-          stop.image +
-          "')\"></span>"
-        : "";
-      btn.innerHTML =
-        '<span class="voyage-node-dot" aria-hidden="true"></span>' +
-        '<span class="voyage-node-body">' +
-        thumb +
-        '<span class="voyage-node-copy"><span class="voyage-node-key">' +
-        stop.key +
-        '</span><span class="voyage-node-name">' +
-        (stop.name[lang] || stop.name.en) +
-        '</span><span class="voyage-node-style">' +
-        (stop.style[lang] || stop.style.en) +
-        "</span></span></span>";
-      btn.addEventListener("click", () => {
-        activeVoyageStop = stop.id;
-        voyageRoute.querySelectorAll(".voyage-node").forEach((node) => {
-          const on = node.dataset.stopId === stop.id;
-          node.classList.toggle("is-active", on);
-          node.setAttribute("aria-pressed", String(on));
-        });
-        renderVoyagePanel(stop);
+    if (!voyageMap) return;
+    const stops = voyageStops();
+    if (!stops.length) {
+      voyageMap.innerHTML =
+        '<p class="voyage-map-empty">' +
+        t("voyage.pickStop") +
+        "（航行数据未加载）</p>";
+      return;
+    }
+
+    if (!activeVoyageStop) activeVoyageStop = stops[0].id;
+
+    const pathD = voyageRoutePolyline(stops);
+    while (voyageMap.firstChild) voyageMap.removeChild(voyageMap.firstChild);
+
+    const bg = document.createElement("div");
+    bg.className = "voyage-map-bg";
+    bg.setAttribute("aria-hidden", "true");
+    bg.appendChild(buildVoyageEarth(pathD));
+    voyageMap.appendChild(bg);
+
+    const pinLayer = document.createElement("div");
+    pinLayer.className = "voyage-map-pins";
+    voyageMap.appendChild(pinLayer);
+
+    stops.forEach(function (stop, index) {
+      const pin = document.createElement("button");
+      pin.type = "button";
+      pin.className = "voyage-pin";
+      pin.dataset.stopId = stop.id;
+      pin.style.left =
+        (stop.coords && stop.coords.x != null ? stop.coords.x : 50) + "%";
+      pin.style.top =
+        (stop.coords && stop.coords.y != null ? stop.coords.y : 40) + "%";
+      pin.setAttribute(
+        "aria-label",
+        voyageText(stop.name, stop.id) + " · " + (stop.key || "")
+      );
+      const marker = document.createElement("span");
+      marker.className = "voyage-pin-marker";
+      marker.setAttribute("aria-hidden", "true");
+      const pulse = document.createElement("span");
+      pulse.className = "voyage-pin-pulse";
+      const orb = document.createElement("span");
+      orb.className = "voyage-pin-orb";
+      const num = document.createElement("span");
+      num.className = "voyage-pin-num";
+      num.textContent = String(index + 1);
+      orb.appendChild(num);
+      marker.appendChild(pulse);
+      marker.appendChild(orb);
+      const label = document.createElement("span");
+      label.className = "voyage-pin-label";
+      const nameEl = document.createElement("span");
+      nameEl.className = "voyage-pin-name";
+      nameEl.textContent = voyageText(stop.name, stop.id);
+      label.appendChild(nameEl);
+      pin.appendChild(marker);
+      pin.appendChild(label);
+      pin.addEventListener("click", function (e) {
+        e.preventDefault();
+        activateVoyageStop(stop.id);
       });
-      li.appendChild(btn);
-      voyageRoute.appendChild(li);
+      pinLayer.appendChild(pin);
     });
-    const active =
-      VOYAGE_STOPS.find((s) => s.id === activeVoyageStop) || null;
-    renderVoyagePanel(active);
+
+    let legend = document.getElementById("voyageLegend");
+    const shell = voyageMap.parentNode;
+    if (!legend && shell) {
+      legend = document.createElement("div");
+      legend.id = "voyageLegend";
+      legend.className = "voyage-legend";
+      shell.appendChild(legend);
+    }
+    if (legend) {
+      while (legend.firstChild) legend.removeChild(legend.firstChild);
+      stops.forEach(function (stop, index) {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "voyage-legend-btn";
+        btn.dataset.stopId = stop.id;
+        btn.setAttribute("aria-pressed", "false");
+        const idx = document.createElement("span");
+        idx.className = "voyage-legend-idx";
+        idx.textContent = String(index + 1).padStart(2, "0");
+        const nameEl = document.createElement("span");
+        nameEl.textContent = voyageText(stop.name, stop.id);
+        btn.appendChild(idx);
+        btn.appendChild(nameEl);
+        btn.addEventListener("click", function () {
+          activateVoyageStop(stop.id);
+        });
+        legend.appendChild(btn);
+      });
+    }
+
+    activateVoyageStop(activeVoyageStop);
   }
 
   function applyI18n() {
@@ -943,8 +1534,64 @@
     panelBio.textContent = member.bio[lang] || member.bio.en;
     const facts = member.facts[lang] || member.facts.en;
     panelFacts.innerHTML = facts.map((f) => "<li>" + f + "</li>").join("");
+    renderGallery(member);
+    renderStages(member);
     renderMemes(member);
     updateFavButton(member.id);
+  }
+
+  function closeGalleryLightbox() {
+    if (!galleryLightbox) return;
+    galleryLightbox.hidden = true;
+    if (galleryLightboxImg) galleryLightboxImg.removeAttribute("src");
+  }
+
+  function openGalleryLightbox(src, caption, name) {
+    if (!galleryLightbox || !galleryLightboxImg) return;
+    galleryLightboxImg.src = src;
+    galleryLightboxImg.alt = name + " — " + caption;
+    if (galleryLightboxCap) galleryLightboxCap.textContent = caption;
+    galleryLightbox.hidden = false;
+  }
+
+  function renderGallery(member) {
+    if (!panelGallery) return;
+    const items =
+      typeof memberGalleryItems === "function"
+        ? memberGalleryItems(member.id, lang)
+        : [];
+    if (!items.length) {
+      panelGallery.innerHTML =
+        '<p class="panel-gallery-empty">' + t("members.galleryEmpty") + "</p>";
+      return;
+    }
+    panelGallery.innerHTML = items
+      .map(function (item, index) {
+        return (
+          '<button type="button" class="panel-gallery-item" role="listitem" data-index="' +
+          index +
+          '" aria-label="' +
+          member.name +
+          " · " +
+          item.short +
+          '">' +
+          '<img src="' +
+          item.src +
+          '" alt="" loading="lazy" />' +
+          '<span class="panel-gallery-era">' +
+          item.short +
+          "</span></button>"
+        );
+      })
+      .join("");
+
+    panelGallery.querySelectorAll(".panel-gallery-item").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        const item = items[Number(btn.dataset.index)];
+        if (!item) return;
+        openGalleryLightbox(item.src, item.label, member.name);
+      });
+    });
   }
 
   function bilibiliEmbedUrl(bvid) {
@@ -957,6 +1604,78 @@
       autoplay: "0",
     });
     return "https://player.bilibili.com/player.html?" + params.toString();
+  }
+
+  function wireBiliPlayButtons(root) {
+    if (!root) return;
+    root.querySelectorAll(".meme-play, .stage-play").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        const frame = btn.nextElementSibling;
+        if (
+          !frame ||
+          (!frame.classList.contains("meme-frame") &&
+            !frame.classList.contains("stage-frame"))
+        ) {
+          return;
+        }
+        const iframe = frame.querySelector("iframe");
+        if (!iframe) return;
+        iframe.src = bilibiliEmbedUrl(btn.dataset.bvid);
+        frame.hidden = false;
+        btn.hidden = true;
+      });
+    });
+  }
+
+  function renderStages(member) {
+    if (!panelStages) return;
+    const stages = Array.isArray(member.stages) ? member.stages : [];
+    if (!stages.length) {
+      panelStages.innerHTML =
+        '<li><span class="meme-note">' + t("members.stagesEmpty") + "</span></li>";
+      return;
+    }
+    panelStages.innerHTML = stages
+      .map(function (s) {
+        const title = s.show || "";
+        const label = s.label
+          ? s.label[lang] || s.label.en || ""
+          : "";
+        const note = s.note
+          ? s.note[lang] || s.note.en || ""
+          : "";
+        const date = s.date || "";
+        const meta = [label, date].filter(Boolean).join(" · ");
+        const bvid = s.bvid || "";
+        const videoBlock = bvid
+          ? '<button type="button" class="stage-play meme-play" data-bvid="' +
+            bvid +
+            '">' +
+            t("members.stagePlay") +
+            "</button>" +
+            '<div class="stage-frame meme-frame" hidden>' +
+            '<iframe title="' +
+            title +
+            '" allowfullscreen allow="encrypted-media; fullscreen" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src=""></iframe>' +
+            "</div>" +
+            '<a class="meme-open" href="https://www.bilibili.com/video/' +
+            bvid +
+            '/" target="_blank" rel="noopener">' +
+            t("members.stageOpen") +
+            "</a>"
+          : "";
+        return (
+          "<li><strong>" +
+          title +
+          "</strong>" +
+          (meta ? '<span class="stage-meta">' + meta + "</span>" : "") +
+          (note ? '<span class="meme-note">' + note + "</span>" : "") +
+          videoBlock +
+          "</li>"
+        );
+      })
+      .join("");
+    wireBiliPlayButtons(panelStages);
   }
 
   function renderMemes(member) {
@@ -998,18 +1717,7 @@
         );
       })
       .join("");
-
-    panelMemes.querySelectorAll(".meme-play").forEach(function (btn) {
-      btn.addEventListener("click", function () {
-        const frame = btn.nextElementSibling;
-        if (!frame || !frame.classList.contains("meme-frame")) return;
-        const iframe = frame.querySelector("iframe");
-        if (!iframe) return;
-        iframe.src = bilibiliEmbedUrl(btn.dataset.bvid);
-        frame.hidden = false;
-        btn.hidden = true;
-      });
-    });
+    wireBiliPlayButtons(panelMemes);
   }
 
   function updateFavButton(id) {
@@ -1039,6 +1747,7 @@
   }
 
   function closePanel() {
+    closeGalleryLightbox();
     panel.classList.remove("is-open");
     document.body.classList.remove("panel-open");
     activeId = null;
@@ -1217,6 +1926,14 @@
   }
 
   panelClose.addEventListener("click", closePanel);
+  if (galleryLightboxClose) {
+    galleryLightboxClose.addEventListener("click", closeGalleryLightbox);
+  }
+  if (galleryLightbox) {
+    galleryLightbox.addEventListener("click", function (e) {
+      if (e.target === galleryLightbox) closeGalleryLightbox();
+    });
+  }
   prevBtn.addEventListener("click", () => stepMember(-1));
   nextBtn.addEventListener("click", () => stepMember(1));
   favBtn.addEventListener("click", () => {
@@ -1269,6 +1986,10 @@
 
   document.addEventListener("keydown", (e) => {
     if (e.key === "Escape") {
+      if (galleryLightbox && !galleryLightbox.hidden) {
+        closeGalleryLightbox();
+        return;
+      }
       if (!albumMenu.hidden) {
         setAlbumMenuOpen(false);
         return;
@@ -1276,6 +1997,7 @@
       if (panel.classList.contains("is-open")) closePanel();
     }
     if (!panel.classList.contains("is-open")) return;
+    if (galleryLightbox && !galleryLightbox.hidden) return;
     if (e.key === "ArrowLeft") stepMember(-1);
     if (e.key === "ArrowRight") stepMember(1);
   });
@@ -1301,7 +2023,15 @@
   buildTracklist();
   observeTracks();
   renderFavorites();
+  try {
+    renderVoyageMap();
+  } catch (err) {
+    console.error("voyage map failed", err);
+    if (voyageMap && !voyageMap.querySelector(".voyage-pin")) {
+      voyageMap.innerHTML =
+        '<p class="voyage-map-empty">地图加载失败，请刷新页面重试。</p>';
+    }
+  }
   renderAlbumDossier();
-  renderVoyageMap();
   loadStage(false);
 })();

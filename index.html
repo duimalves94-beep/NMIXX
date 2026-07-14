@@ -38,63 +38,23 @@
       aria-describedby="bootStatus"
     >
       <div class="boot-world" aria-hidden="true">
-        <div class="boot-sky">
-          <div class="boot-stars"></div>
-          <div class="boot-sky-haze"></div>
+        <div class="boot-pixel-bg"></div>
+        <div class="boot-cover-stage">
+          <div class="boot-cover-grid" id="bootCoverGrid"></div>
         </div>
-
-        <div class="boot-horizon-scene">
-          <div class="boot-island-layer">
-            <div class="boot-island-aura"></div>
-            <img
-              class="boot-island-img"
-              src="assets/voyage/boot-island.webp"
-              alt=""
-              width="1200"
-              height="1060"
-              decoding="async"
-            />
-            <div class="boot-island-mist"></div>
-            <div class="boot-island-reflect" aria-hidden="true">
-              <img
-                src="assets/voyage/boot-island.webp"
-                alt=""
-                width="1200"
-                height="1060"
-                decoding="async"
-              />
-            </div>
-          </div>
-        </div>
-
-        <div class="boot-sea">
-          <div class="boot-horizon-line"></div>
-          <div class="boot-flow boot-flow-a"></div>
-          <div class="boot-flow boot-flow-b"></div>
-          <div class="boot-flow boot-flow-c"></div>
-          <div class="boot-swell boot-swell-a"></div>
-          <div class="boot-swell boot-swell-b"></div>
-          <div class="boot-swell boot-swell-c"></div>
-          <div class="boot-wake"></div>
-          <div class="boot-glint"></div>
-        </div>
-
-        <div class="boot-deck">
-          <div class="boot-rail"></div>
-          <div class="boot-bow"></div>
-        </div>
+        <div class="boot-pixel-frame"></div>
         <div class="boot-vignette"></div>
       </div>
       <div class="boot-hud">
         <p class="boot-role" id="bootRole">Hello Nswer</p>
         <p class="boot-status" id="bootStatus">
-          俯视前方的海面，浪纹正向岛屿涌去…
+          像素封面机启动中…
         </p>
         <div class="boot-progress" aria-hidden="true">
           <div class="boot-progress-bar"></div>
         </div>
         <p class="boot-pct">0%</p>
-        <button type="button" class="boot-enter" id="bootEnter">确认进入</button>
+        <button type="button" class="boot-enter" id="bootEnter">直接进入</button>
       </div>
     </div>
     <script src="js/boot.js"></script>
@@ -107,11 +67,11 @@
     <header class="site-header">
       <a class="logo" href="#top" aria-label="NMIXX 首页">NMIXX</a>
       <nav class="nav" aria-label="主导航">
-        <a href="#members">Members</a>
-        <a href="#voyage">Voyage</a>
-        <a href="#stage">Stage</a>
-        <a href="#album">Album</a>
-        <a href="#favorites">Favorites</a>
+        <a href="#members" data-i18n="nav.members">成员</a>
+        <a href="#voyage" data-i18n="nav.voyage">航行</a>
+        <a href="#stage" data-i18n="nav.stage">舞台</a>
+        <a href="#album" data-i18n="nav.album">专辑</a>
+        <a href="#favorites" data-i18n="nav.favorites">最爱</a>
       </nav>
       <div class="header-actions">
         <div class="album-switch">
@@ -205,18 +165,19 @@
           一起，把「乌托邦」从目的地改写成共同建造的旅程。
         </p>
 
-        <div class="voyage-chart">
-          <div class="voyage-route-wrap">
+        <div class="voyage-chart voyage-world-layout">
+          <div class="voyage-map-shell">
             <p class="voyage-route-label" data-i18n="voyage.mapLabel">
-              航行地图 · 按出航顺序
+              乌托邦世界地图 · 点选地点
             </p>
-            <ol class="voyage-route" id="voyageRoute" role="list"></ol>
+            <div class="voyage-map" id="voyageMap" role="list" aria-label="乌托邦航行地图"></div>
+            <div class="voyage-legend" id="voyageLegend"></div>
           </div>
-          <article class="voyage-panel" id="voyagePanel" aria-live="polite">
+          <aside class="voyage-drawer" id="voyagePanel" aria-live="polite">
             <p class="voyage-panel-placeholder" data-i18n="voyage.pickStop">
-              点选航线上的地点，查看该站风格与对应曲目。
+              点选地图上的地点，查看创作理念、音乐风格与概念核心成员。
             </p>
-          </article>
+          </aside>
         </div>
 
         <p class="voyage-note" data-i18n="voyage.note">
@@ -226,7 +187,7 @@
 
       <section class="members" id="members" aria-labelledby="members-title">
         <div class="section-head">
-          <h2 id="members-title" data-i18n="members.title">Members</h2>
+          <h2 id="members-title" data-i18n="members.title">成员</h2>
           <p data-i18n="members.sub">点击成员查看详细介绍</p>
         </div>
 
@@ -284,6 +245,10 @@
             <p class="panel-positions" id="panelPositions"></p>
             <dl class="panel-meta" id="panelMeta"></dl>
             <p class="panel-bio" id="panelBio"></p>
+            <p class="panel-section-label" data-i18n="members.gallery">个人图集</p>
+            <div class="panel-gallery" id="panelGallery" role="list"></div>
+            <p class="panel-section-label" data-i18n="members.stages">个人舞台</p>
+            <ul class="panel-stages" id="panelStages"></ul>
             <p class="panel-section-label" data-i18n="members.memes">热梗图鉴</p>
             <ul class="panel-memes" id="panelMemes"></ul>
             <p class="panel-section-label" data-i18n="members.facts">小档案</p>
@@ -392,7 +357,7 @@
 
       <section class="favorites" id="favorites" aria-labelledby="fav-title">
         <div class="section-head">
-          <h2 id="fav-title" data-i18n="fav.title">Your Favorites</h2>
+          <h2 id="fav-title" data-i18n="fav.title">你的最爱</h2>
           <p data-i18n="fav.sub">本地保存，刷新后仍会保留</p>
         </div>
         <div class="fav-list" id="favList"></div>
@@ -411,6 +376,21 @@
         >Official Site</a
       >
     </footer>
+
+    <div
+      class="gallery-lightbox"
+      id="galleryLightbox"
+      hidden
+      role="dialog"
+      aria-modal="true"
+      aria-label="Member photo"
+    >
+      <button type="button" class="gallery-lightbox-close" id="galleryLightboxClose" aria-label="关闭">
+        ×
+      </button>
+      <img id="galleryLightboxImg" alt="" />
+      <p class="gallery-lightbox-cap" id="galleryLightboxCap"></p>
+    </div>
 
     <script src="js/albums.js"></script>
     <script src="js/album-stats.js"></script>

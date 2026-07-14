@@ -1,10 +1,15 @@
-/* Voyage map — sailing order with style, art & linked releases */
-const VOYAGE_STOPS = [
+/* Voyage world map — stops as geography of the MIXX utopia */
+window.VOYAGE_STOPS = [
   {
     id: "unknown-sea",
     key: "01 · AD MARE",
+    albumId: "ad-mare",
     name: { zh: "未知海域", en: "Unknown Sea" },
     style: { zh: "海洋 Mixxpop · 突变编曲", en: "Ocean Mixxpop · change-up" },
+    concept: {
+      zh: "从现实 FIELD 推开通往想象界的第一扇门：海浪、奇幻与突如其来的 O.O 眼神，用 change-up 宣告「出航」本身就是风格。",
+      en: "The first door from FIELD into imagination — ocean fantasy and that sudden O.O stare; the change-up declares departure as a style.",
+    },
     image: "assets/voyage/unknown-sea.jpg",
     caption: {
       zh: "门在浪上打开——FIELD 的尽头，是 MIXX 的第一口盐风。",
@@ -14,6 +19,15 @@ const VOYAGE_STOPS = [
       zh: "从 FIELD 推开通往 MIXX 的门。海浪与奇幻叠在一起，「O.O」用强烈 change-up 宣告出航；「TANK」把勇气灌进船体，「Kiss」则像启航前夜的一次心跳。未知不是终点，而是地图上第一个被点亮的坐标。",
       en: "Doors from FIELD into MIXX open. Ocean fantasy stacks on Mixxpop — “O.O” declares departure with a hard change-up; “TANK” fuels the hull, “Kiss” is a heartbeat before sail. The unknown isn’t an end — it’s the first lit pin on the map.",
     },
+    coords: { x: 85, y: 23 },
+    focalMembers: [
+      { id: "lily", role: { zh: "声线灯塔", en: "Vocal beacon" } },
+      { id: "haewon", role: { zh: "启航叙事", en: "Sail narrator" } },
+      { id: "sullyoon", role: { zh: "海面映像", en: "Sea mirror" } },
+      { id: "bae", role: { zh: "浪尖节奏", en: "Crest rhythm" } },
+      { id: "jiwoo", role: { zh: "突变火力", en: "Change-up fire" } },
+      { id: "kyujin", role: { zh: "船尾勇气", en: "Stern courage" } },
+    ],
     songs: [
       { albumId: "ad-mare", title: "O.O" },
       { albumId: "ad-mare", title: "TANK" },
@@ -23,8 +37,13 @@ const VOYAGE_STOPS = [
   {
     id: "dice-maze",
     key: "02 · ENTWURF",
+    albumId: "entwurf",
     name: { zh: "骰子迷宫", en: "Dice Maze" },
     style: { zh: "实验流行 · 不规则钩子", en: "Experimental pop · jagged hooks" },
+    concept: {
+      zh: "把恐惧与意外设计成可玩的关卡：不规则钩子、迷宫转向、彩虹般的路线指引——「骰子」本身就是创作方法论。",
+      en: "Fear and surprise as playable levels — jagged hooks, maze turns, rainbow routes. The dice is the creative method itself.",
+    },
     image: "assets/voyage/dice-maze.jpg",
     caption: {
       zh: "走廊会转向，恐惧会长出猫耳——意外本身就是关卡。",
@@ -34,6 +53,13 @@ const VOYAGE_STOPS = [
       zh: "航行进入迷宫。恐惧被放大成巨猫，「DICE」把意外掷成乐趣；「COOL」像彩虹桥，把迷雾里的路线涂成可跟的颜色。圣诞夜的「Funky Glitter Christmas」则是迷宫深处突然亮起的派对灯——继续向 MIXXTOPIA 推进。",
       en: "The voyage enters a maze. Fear becomes a giant cat — “DICE” rolls the unexpected into thrill; “COOL” paints a rainbow path through fog. “Funky Glitter Christmas” is a party lamp deep in the labyrinth — still onward to MIXXTOPIA.",
     },
+    coords: { x: 90.5, y: 21 },
+    focalMembers: [
+      { id: "kyujin", role: { zh: "迷宫向导", en: "Maze guide" } },
+      { id: "bae", role: { zh: "意外变奏", en: "Surprise twist" } },
+      { id: "jiwoo", role: { zh: "钩子爆破", en: "Hook blast" } },
+      { id: "haewon", role: { zh: "关卡叙事", en: "Level story" } },
+    ],
     songs: [
       { albumId: "entwurf", title: "DICE" },
       { albumId: "entwurf", title: "COOL (Your rainbow)" },
@@ -43,8 +69,13 @@ const VOYAGE_STOPS = [
   {
     id: "docking-station",
     key: "03 · DOCKING",
+    albumId: "expergo",
     name: { zh: "停靠站 · 糖果店", en: "Docking Station" },
     style: { zh: "苏醒流行 · 仲夏派对", en: "Awakening pop · midsummer party" },
+    concept: {
+      zh: "感官觉醒与仲夏：把想象停靠成可触碰的季节——甜可以很锋利，派对也可以是自我苏醒的仪式。",
+      en: "Senses waking midsummer — imagination docking as a season you can touch. Sweet can be sharp; the party can also be a ritual of waking up.",
+    },
     image: "assets/voyage/docking-station.jpg",
     caption: {
       zh: "PICK N MIXX 本该百味并存——却被刷成同一种甜。",
@@ -54,6 +85,13 @@ const VOYAGE_STOPS = [
       zh: "抵达 PICK N MIXX，却发现被污染成 SWEET OASIS。感官觉醒与仲夏狂欢，把想象停靠成可触碰的季节：「Love Me Like This」苏醒，「Roller Coaster」「Party O’Clock」把夏天焊进音轨，「Young, Dumb, Stupid」则是停靠站里不肯长大的心跳。",
       en: "They reach PICK N MIXX — only to find SWEET OASIS. Senses wake; midsummer parties dock imagination into seasons you can touch: “Love Me Like This” stirs, “Roller Coaster” and “Party O’Clock” weld summer into the track, “Young, Dumb, Stupid” stays young at the dock.",
     },
+    coords: { x: 84, y: 38 },
+    focalMembers: [
+      { id: "sullyoon", role: { zh: "苏醒主视觉", en: "Awakening face" } },
+      { id: "lily", role: { zh: "仲夏声线", en: "Midsummer voice" } },
+      { id: "jiwoo", role: { zh: "派对引擎", en: "Party engine" } },
+      { id: "bae", role: { zh: "甜感锋利", en: "Sharp sweet" } },
+    ],
     songs: [
       { albumId: "yds", title: "Young, Dumb, Stupid" },
       { albumId: "expergo", title: "Love Me Like This" },
@@ -64,8 +102,13 @@ const VOYAGE_STOPS = [
   {
     id: "break-field",
     key: "04 · BREAK",
+    albumId: "break",
     name: { zh: "FIELD 破壁", en: "FIELD Break" },
     style: { zh: "磁铁冲击 · 拉丁 / 疾走", en: "Magnet shock · Latin / dash" },
+    concept: {
+      zh: "磁铁三部曲开篇：先回到现实 FIELD，把「你与我」之间的墙撞碎——梦境预热，疾走撞击，玫瑰落在破壁处。",
+      en: "Magnet trilogy opens by returning to FIELD and smashing the wall between you and me — dream warm-up, dash impact, roses after the break.",
+    },
     image: "assets/voyage/break-field.jpg",
     caption: {
       zh: "船毁之后回到现实——墙，才是下一座要撞开的海。",
@@ -75,6 +118,13 @@ const VOYAGE_STOPS = [
       zh: "船被烧毁，她们回到 FIELD。要带更多人去乌托邦，必须先打破「你与我」之间的墙——「Soñar」是预热的梦语，「DASH」是冲刺的撞击，「Run For Roses」把冲破后的玫瑰铺在地上。磁铁三部曲由此起航。",
       en: "The ship burns; they return to FIELD. To bring more people to utopia, walls between you and me must break — “Soñar” warms the dream, “DASH” charges, “Run For Roses” lays roses after impact. The magnet trilogy begins here.",
     },
+    coords: { x: 82, y: 20 },
+    focalMembers: [
+      { id: "haewon", role: { zh: "破壁指挥", en: "Break commander" } },
+      { id: "jiwoo", role: { zh: "疾走核心", en: "Dash core" } },
+      { id: "bae", role: { zh: "拉丁热源", en: "Latin heat" } },
+      { id: "kyujin", role: { zh: "冲撞动能", en: "Impact energy" } },
+    ],
     songs: [
       { albumId: "break", title: "Soñar (Breaker)" },
       { albumId: "break", title: "DASH" },
@@ -84,8 +134,13 @@ const VOYAGE_STOPS = [
   {
     id: "stick-out",
     key: "05 · STICK OUT",
+    albumId: "stick-out",
     name: { zh: "怪星旷野", en: "Weird-Star Field" },
     style: { zh: "怪美流行 · 自我闪光", en: "Weird-pretty pop · self-shine" },
+    concept: {
+      zh: "不合群即正确：把「怪异」做成自我品牌，闪自己的光，召集同样拒绝被标准化的人。",
+      en: "Misfit as method — make “weird” a signature, keep your own light, and call anyone who refuses to be standardized.",
+    },
     image: "assets/voyage/stick-out.jpg",
     caption: {
       zh: "不合群的星光，反而把夜空画得更完整。",
@@ -95,6 +150,13 @@ const VOYAGE_STOPS = [
       zh: "黑羊们在 FIELD 里故意「不合群」。「See that?」把偏见甩在身后，闪着自己的光；「BEAT BEAT」像旷野鼓点，召集同样不愿意被标准化的人。怪美不是瑕疵——是继续集结 NSWER 的信号灯。",
       en: "Black sheep refuse to fit in FIELD. “See that?” sheds stereotypes and keeps its own light; “BEAT BEAT” drums across the field, calling anyone who won’t be standardized. Weird-pretty isn’t a flaw — it’s the beacon that gathers NSWER.",
     },
+    coords: { x: 76, y: 18 },
+    focalMembers: [
+      { id: "bae", role: { zh: "怪美符号", en: "Weird-pretty icon" } },
+      { id: "kyujin", role: { zh: "旷野鼓点", en: "Field beat" } },
+      { id: "jiwoo", role: { zh: "自我闪光", en: "Self-shine" } },
+      { id: "lily", role: { zh: "星光声线", en: "Star voice" } },
+    ],
     songs: [
       { albumId: "stick-out", title: "별별별 (See that?)" },
       { albumId: "stick-out", title: "BEAT BEAT" },
@@ -103,8 +165,13 @@ const VOYAGE_STOPS = [
   {
     id: "forward-path",
     key: "06 · FORWARD",
+    albumId: "forward",
     name: { zh: "向前航道", en: "Forward Channel" },
     style: { zh: "现代嘻哈 · 前进意志", en: "Modern hip-hop · forward will" },
+    concept: {
+      zh: "三部曲收束：高姿态仍可前进——认识「现在的我」本身就是轨道，不回头也要带上彼此。",
+      en: "Trilogy closure — pride can still move forward. Knowing who I am now is the rail; no looking back, but never alone.",
+    },
     image: "assets/voyage/forward-path.jpg",
     caption: {
       zh: "磁力被唤醒成轨道——认识彼此，就是前进本身。",
@@ -114,6 +181,13 @@ const VOYAGE_STOPS = [
       zh: "磁铁三部曲收官。唤醒更强磁力，「High Horse」抬高姿态不回头，「Know About Me」把冒险写成认识彼此的航道。向前不是离开谁，而是把「我」与「我们」焊在同一条线上。",
       en: "Magnet trilogy finale. Stronger magnetism awakens — “High Horse” holds the posture, “Know About Me” charts adventure as knowing each other. Forward isn’t leaving someone behind; it’s welding I and we onto the same rail.",
     },
+    coords: { x: 66, y: 22 },
+    focalMembers: [
+      { id: "haewon", role: { zh: "前进意志", en: "Forward will" } },
+      { id: "lily", role: { zh: "自我书写", en: "Self writing" } },
+      { id: "sullyoon", role: { zh: "航道冷静", en: "Channel calm" } },
+      { id: "jiwoo", role: { zh: "嘻哈棱角", en: "Hip-hop edge" } },
+    ],
     songs: [
       { albumId: "high-horse", title: "High Horse" },
       { albumId: "forward", title: "Know About Me" },
@@ -122,8 +196,13 @@ const VOYAGE_STOPS = [
   {
     id: "atlantic-mixx",
     key: "07 · ATLANTIC",
+    albumId: "mexe",
     name: { zh: "跨洋航线", en: "Atlantic Route" },
     style: { zh: "巴西 Funk · 全球狂欢", en: "Brazilian funk · global carnival" },
+    concept: {
+      zh: "跨越大西洋的文化混响：K-pop 进入南美舞池，语言可以不同，但身体节奏必须共享——全球不是被同化，是装下更多颜色。",
+      en: "Atlantic crossover — K-pop on South American floors. Languages may differ; the body pulse must be shared. Global isn’t assimilation; it’s room for more color.",
+    },
     image: "assets/voyage/atlantic-mixx.jpg",
     caption: {
       zh: "大西洋的夜被点成狂欢——K-pop 学会了另一种体温。",
@@ -133,6 +212,13 @@ const VOYAGE_STOPS = [
       zh: "航行越过大西洋。与 Pabllo Vittar 的「MEXE」「TIC TIC」把 K-pop 丢进南美舞池与狂欢节：语言可以不同，节奏必须共享。全球不是被同化，而是把更多颜色装进同一艘船。",
       en: "The voyage crosses the Atlantic. With Pabllo Vittar, “MEXE” and “TIC TIC” drop K-pop onto South American floors and carnival nights — languages may differ; the pulse must be shared. Global isn’t assimilation; it’s packing more colors onto one ship.",
     },
+    coords: { x: 28, y: 46 },
+    focalMembers: [
+      { id: "bae", role: { zh: "狂欢舞者", en: "Carnival dancer" } },
+      { id: "kyujin", role: { zh: "Funk 节拍", en: "Funk pulse" } },
+      { id: "jiwoo", role: { zh: "跨洋火力", en: "Cross-ocean fire" } },
+      { id: "haewon", role: { zh: "全球主唱", en: "Global lead" } },
+    ],
     songs: [
       { albumId: "mexe", title: "MEXE" },
       { albumId: "tic-tic", title: "TIC TIC" },
@@ -141,8 +227,13 @@ const VOYAGE_STOPS = [
   {
     id: "blue-harbor",
     key: "08 · BLUE",
+    albumId: "blue-valentine",
     name: { zh: "冰蓝港湾", en: "Ice-Blue Harbor" },
     style: { zh: "冷热悖论 · 情感流行", en: "Hot–cold paradox · emotional pop" },
+    concept: {
+      zh: "首张正规专辑的情感悖论：冰蓝封面下藏着不愿愈合的甜——停靠不代表平静，最深的港湾也可能最烫。",
+      en: "Full-album paradox — ice-blue covers a sweetness that won’t heal. Docking isn’t calm; the deepest harbor can still burn.",
+    },
     image: "assets/voyage/blue-harbor.jpg",
     caption: {
       zh: "港湾结冰，窗里仍有余温——爱是不愿愈合的甜。",
@@ -152,6 +243,13 @@ const VOYAGE_STOPS = [
       zh: "首张正规专辑停靠。冰蓝与余温并存，「Blue Valentine」写下不愿愈合的甜蜜伤痕，「SPINNIN’ ON IT」让情绪在港湾里反复打转。抵达不代表平静——有时最深的停靠，正是最烫的心。",
       en: "First full album docks here. Ice-blue and lingering heat — “Blue Valentine” writes sweetness that bruises, “SPINNIN’ ON IT” keeps the feeling circling the pier. Arrival isn’t calm; sometimes the deepest dock is the warmest wound.",
     },
+    coords: { x: 44, y: 16 },
+    focalMembers: [
+      { id: "sullyoon", role: { zh: "冰蓝主视觉", en: "Ice-blue face" } },
+      { id: "lily", role: { zh: "余温声线", en: "Lingering warmth" } },
+      { id: "haewon", role: { zh: "情感叙事", en: "Emotion story" } },
+      { id: "bae", role: { zh: "循环钩子", en: "Spinning hook" } },
+    ],
     songs: [
       { albumId: "blue-valentine", title: "Blue Valentine" },
       { albumId: "blue-valentine", title: "SPINNIN’ ON IT" },
@@ -160,8 +258,13 @@ const VOYAGE_STOPS = [
   {
     id: "mixxtopia",
     key: "09 · MIXXTOPIA",
+    albumId: "heavy-serenade",
     name: { zh: "乌托邦尽头", en: "Edge of MIXXTOPIA" },
     style: { zh: "浪漫小夜曲 · 空城回响", en: "Romantic serenade · empty-city echo" },
+    concept: {
+      zh: "抵达传说之城却发现它空无一人——真正的乌托邦要用歌声填满。浪漫重量、空城回响、抵达之后才开始发声。",
+      en: "Reach the legendary city and find it empty — utopia must be filled with song. Romantic weight, empty-city echo; the voice begins after arrival.",
+    },
     image: "assets/voyage/mixxtopia.jpg",
     caption: {
       zh: "传说之城空无一人——真正的乌托邦，要被歌声填满。",
@@ -171,6 +274,15 @@ const VOYAGE_STOPS = [
       zh: "终于抵达传说中的 MIXXTOPIA，却发现它空无得像现实。「Crescendo」抬高期待，「Heavy Serenade」把空城唱成有人的地方，「LOUD」提醒：抵达之后，声音才刚刚开始。乌托邦不是坐标，是一起写完的回响。",
       en: "They reach legendary MIXXTOPIA — and find it empty as reality. “Crescendo” lifts hope, “Heavy Serenade” sings life back into the city, “LOUD” reminds you: after arrival, the voice has only begun. Utopia isn’t a pin — it’s an echo finished together.",
     },
+    coords: { x: 14, y: 30 },
+    focalMembers: [
+      { id: "sullyoon", role: { zh: "小夜曲中心", en: "Serenade center" } },
+      { id: "lily", role: { zh: "空城回响", en: "City echo" } },
+      { id: "haewon", role: { zh: "浪漫重量", en: "Romantic weight" } },
+      { id: "kyujin", role: { zh: "渐强落点", en: "Crescendo landing" } },
+      { id: "jiwoo", role: { zh: "LOUD 起点", en: "LOUD ignition" } },
+      { id: "bae", role: { zh: "五线谱舞者", en: "Staff dancer" } },
+    ],
     songs: [
       { albumId: "heavy-serenade", title: "Crescendo" },
       { albumId: "heavy-serenade", title: "Heavy Serenade" },

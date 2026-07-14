@@ -21,6 +21,38 @@ const MEMBERS = [
       en: "Powerhouse main vocalist with a bright, flexible tone. Born in Australia, she brings bilingual warmth and stage presence to NMIXX.",
       zh: "主唱实力担当，音色明亮而有弹性。出生于澳大利亚，为 NMIXX 带来双语魅力与舞台感染力。",
     },
+    stages: [
+      {
+        bvid: "BV1mN411P7ho",
+        show: "Love Me Like This",
+        label: { zh: "人气歌谣直拍", en: "Inkigayo fancam" },
+        date: "2023.03",
+        note: {
+          zh: "早年打歌期的竖版高光，主唱声线与舞台焦点同框。",
+          en: "Early-promotion fancam — vocal spotlight in a tall frame.",
+        },
+      },
+      {
+        bvid: "BV1Y64y1A7qm",
+        show: "DASH",
+        label: { zh: "M Countdown 直拍", en: "M Countdown fancam" },
+        date: "2024.01",
+        note: {
+          zh: "磁铁三部曲火力全开时的莉莉视角。",
+          en: "Lily’s cam through the magnet-era charge of DASH.",
+        },
+      },
+      {
+        bvid: "BV1uHL16SEzJ",
+        show: "Heavy Serenade",
+        label: { zh: "人气歌谣直拍", en: "Inkigayo fancam" },
+        date: "2026.05",
+        note: {
+          zh: "小夜曲时期的清亮音色直拍。",
+          en: "Clear-tone fancam from the serenade era.",
+        },
+      },
+    ],
     facts: {
       en: [
         "Finished 4th on K-pop Star Season 4 and joined JYP as a trainee.",
@@ -74,7 +106,7 @@ const MEMBERS = [
     id: "haewon",
     name: "Haewon",
     nameKo: "해원",
-    nameZh: "海媛",
+    nameZh: "吴海媛",
     birthName: "Oh Hae-won (오해원)",
     birthday: "2003.02.25",
     positions: ["Leader", "Main Vocalist"],
@@ -92,6 +124,38 @@ const MEMBERS = [
       en: "Leader and main vocalist who steadies the group with humor, sharp ears, and reliable high notes.",
       zh: "队长兼主唱，用幽默与稳定高音撑起团队氛围与声音中心。",
     },
+    stages: [
+      {
+        bvid: "BV1g5411y77E",
+        show: "DASH",
+        label: { zh: "音乐中心直拍", en: "Music Core fancam" },
+        date: "2024.01",
+        note: {
+          zh: "破壁期高人气直拍，队长气场拉满。",
+          en: "Break-era fancam — leader aura at full charge.",
+        },
+      },
+      {
+        bvid: "BV1mc41147D6",
+        show: "DASH",
+        label: { zh: "M Countdown 直拍", en: "M Countdown fancam" },
+        date: "2024.01",
+        note: {
+          zh: "怼脸横版打歌初舞台，细节更近。",
+          en: "Close-up landscape cam from the first DASH stages.",
+        },
+      },
+      {
+        bvid: "BV1zKLm6BE5J",
+        show: "Heavy Serenade",
+        label: { zh: "人气歌谣直拍", en: "Inkigayo fancam" },
+        date: "2026.05",
+        note: {
+          zh: "小夜曲时期的冰蓝主唱直拍。",
+          en: "Ice-blue vocal fancam from Heavy Serenade promos.",
+        },
+      },
+    ],
     facts: {
       en: [
         "Born in Incheon; one of the group’s mood makers.",
@@ -145,7 +209,7 @@ const MEMBERS = [
     id: "sullyoon",
     name: "Sullyoon",
     nameKo: "설윤",
-    nameZh: "薛允",
+    nameZh: "雪允",
     birthName: "Seol Yoon-a (설윤아)",
     birthday: "2004.01.26",
     positions: ["Lead Vocalist", "Dancer"],
@@ -163,6 +227,38 @@ const MEMBERS = [
       en: "Lead vocalist and dancer known for delicate visuals and a soft, clear voice that cuts through icy arrangements.",
       zh: "领唱兼舞者，以清透声线与细腻舞台感著称，很契合冰蓝概念。",
     },
+    stages: [
+      {
+        bvid: "BV1Ht4y1d73d",
+        show: "DASH",
+        label: { zh: "官方直拍", en: "Official fancam" },
+        date: "2024.01",
+        note: {
+          zh: "破壁期封神直拍，舞蹈线条清晰。",
+          en: "Break-era fancam celebrated for clean lines.",
+        },
+      },
+      {
+        bvid: "BV1PLW1zVECR",
+        show: "Blue Valentine",
+        label: { zh: "音乐中心直拍", en: "Music Core fancam" },
+        date: "2025.10",
+        note: {
+          zh: "冰蓝港湾主视觉位的横版直拍。",
+          en: "Landscape fancam from the ice-blue visual center.",
+        },
+      },
+      {
+        bvid: "BV1Z2L16aEAC",
+        show: "Heavy Serenade",
+        label: { zh: "人气歌谣直拍", en: "Inkigayo fancam" },
+        date: "2026.05",
+        note: {
+          zh: "小夜曲时期的清冷舞台聚焦。",
+          en: "Cool, quiet focus from Heavy Serenade promos.",
+        },
+      },
+    ],
     facts: {
       en: [
         "Born in Daejeon; English name is Sally.",
@@ -216,7 +312,7 @@ const MEMBERS = [
     id: "bae",
     name: "Bae",
     nameKo: "배이",
-    nameZh: "裴伊",
+    nameZh: "裴真率",
     birthName: "Bae Jin-sol (배진솔)",
     birthday: "2004.12.28",
     positions: ["Lead Vocalist", "Dancer"],
@@ -234,6 +330,38 @@ const MEMBERS = [
       en: "Tallest member with bright energy — a lead vocalist and dancer who lights up choreography and variety moments.",
       zh: "团内最高成员，活力明亮；领唱兼舞者，舞台与综艺都有高光。",
     },
+    stages: [
+      {
+        bvid: "BV1by411H7hK",
+        show: "See that?",
+        label: { zh: "官方直拍", en: "Official fancam" },
+        date: "2024.08",
+        note: {
+          zh: "怪美时期代表直拍，短发锋利又自在。",
+          en: "Weird-pretty era signature cam — sharp short hair, freer move.",
+        },
+      },
+      {
+        bvid: "BV1LM4m1Y7oa",
+        show: "See that?",
+        label: { zh: "音乐银行直拍", en: "Music Bank fancam" },
+        date: "2024.08",
+        note: {
+          zh: "音银竖版怼脸，节奏感与表情同框。",
+          en: "Music Bank tall cam — rhythm and face in one frame.",
+        },
+      },
+      {
+        bvid: "BV1Xe41117j6",
+        show: "DASH",
+        label: { zh: "音乐中心直拍", en: "Music Core fancam" },
+        date: "2024.01",
+        note: {
+          zh: "磁铁冲击期的高能直拍。",
+          en: "High-energy fancam from the magnet-shock run.",
+        },
+      },
+    ],
     facts: {
       en: [
         "Born in Yangsan; nickname YiYi.",
@@ -250,7 +378,7 @@ const MEMBERS = [
       zh: [
         {
           title: "身高入股",
-          note: "团内最高（约 170cm）。站一起直接变成「裴伊灯塔」，合照构图被她支配。",
+          note: "团内最高（约 170cm）。站一起直接变成「裴真率灯塔」，合照构图被她支配。",
           bvid: "BV18x421f7Le",
         },
         {
@@ -287,7 +415,7 @@ const MEMBERS = [
     id: "jiwoo",
     name: "Jiwoo",
     nameKo: "지우",
-    nameZh: "智禹",
+    nameZh: "金智羽",
     birthName: "Kim Ji-woo (김지우)",
     birthday: "2005.04.13",
     positions: ["Main Rapper", "Vocalist", "Dancer"],
@@ -305,6 +433,38 @@ const MEMBERS = [
       en: "Main rapper who also sings and dances — sharp delivery with a playful ember that cuts through Blue Valentine’s cold palette.",
       zh: "主说唱，也能唱能跳；锋利的flow像冰蓝概念里的一簇余温。",
     },
+    stages: [
+      {
+        bvid: "BV155411v7ij",
+        show: "DASH",
+        label: { zh: "音乐银行直拍", en: "Music Bank fancam" },
+        date: "2024.01",
+        note: {
+          zh: "律动与质感突出的 DASH 直拍。",
+          en: "DASH fancam known for groove and texture.",
+        },
+      },
+      {
+        bvid: "BV1T2421f7z3",
+        show: "See that?",
+        label: { zh: "打歌初舞台直拍", en: "First-stage fancam" },
+        date: "2024.08",
+        note: {
+          zh: "金发挑染时期的锋利初舞台。",
+          en: "Sharp first-stage look with blonde accents.",
+        },
+      },
+      {
+        bvid: "BV1uCWZeAEBD",
+        show: "See that?",
+        label: { zh: "音银竖版直拍", en: "Music Bank fancam" },
+        date: "2024.08",
+        note: {
+          zh: "竖版特写，舞蹈细节更清楚。",
+          en: "Tall close-up cam with clearer dance detail.",
+        },
+      },
+    ],
     facts: {
       en: [
         "Born in Namyangju; trained at DASTREET Dance.",
@@ -331,7 +491,7 @@ const MEMBERS = [
         },
         {
           title: "发型编年史",
-          note: "每版概念换发色都像换人设——NSWER 用「哪一季智禹」给照片打时间戳。",
+          note: "每版概念换发色都像换人设——NSWER 用「哪一季金智羽」给照片打时间戳。",
           bvid: "BV1ex4y1n7H6",
         },
       ],
@@ -358,7 +518,7 @@ const MEMBERS = [
     id: "kyujin",
     name: "Kyujin",
     nameKo: "규진",
-    nameZh: "奎珍",
+    nameZh: "圭真",
     birthName: "Jang Kyu-jin (장규진)",
     birthday: "2006.05.26",
     positions: ["Main Dancer", "Rapper", "Vocalist", "Maknae"],
@@ -376,6 +536,38 @@ const MEMBERS = [
       en: "Maknae and dance leader — an all-rounder who cares for the members like the group’s youngest ‘mom’.",
       zh: "忙内与舞蹈担当，全能型成员；被说是团里会照顾人的“小妈妈”。",
     },
+    stages: [
+      {
+        bvid: "BV1Yx4y1Z7ZF",
+        show: "DASH",
+        label: { zh: "人气歌谣直拍", en: "Inkigayo fancam" },
+        date: "2024.01",
+        note: {
+          zh: "公主切小猫造型的高能直拍。",
+          en: "High-energy fancam with the bob-cut kitten look.",
+        },
+      },
+      {
+        bvid: "BV1Ee411p7xH",
+        show: "DASH",
+        label: { zh: "M Countdown 直拍", en: "M Countdown fancam" },
+        date: "2024.01",
+        note: {
+          zh: "DASH 第一个打歌舞台的忙内直拍。",
+          en: "Maknae cam from the very first DASH music-show stage.",
+        },
+      },
+      {
+        bvid: "BV1Es4y1P7VZ",
+        show: "Love Me Like This",
+        label: { zh: "冠军秀直拍", en: "The Show fancam" },
+        date: "2023.04",
+        note: {
+          zh: "一位纪念直拍——双马尾梦回出道。",
+          en: "First-win memorial fancam — twin tails nodding to debut.",
+        },
+      },
+    ],
     facts: {
       en: [
         "Born in Bundang, Seongnam; joined JYP in 2018.",
@@ -397,7 +589,7 @@ const MEMBERS = [
         },
         {
           title: "洁癖灯塔",
-          note: "公认最爱干净：消毒湿巾、收纳、卫生细节——宿舍洁净度看奎珍脸色。",
+          note: "公认最爱干净：消毒湿巾、收纳、卫生细节——宿舍洁净度看圭真脸色。",
           bvid: "BV1L7P4zhEF6",
         },
         {
@@ -433,14 +625,19 @@ const I18N = {
     "hero.line": "在五线谱上，六种爱的音色一起响起。",
     "hero.cta": "探索成员",
     "boot.role": "Hello Nswer",
-    "boot.enter": "确认进入",
-    "boot.ready": "靠岸完成。点击确认，正式启程。",
+    "boot.enter": "直接进入",
+    "boot.ready": "点选一张专辑封面，进入对应介绍；或点「直接进入」。",
     "hero.ctaStage": "打歌舞台",
     "hero.ctaAlbum": "Heavy Serenade",
-    "stage.title": "Stage",
+    "nav.members": "成员",
+    "nav.voyage": "航行",
+    "nav.stage": "舞台",
+    "nav.album": "专辑",
+    "nav.favorites": "最爱",
+    "stage.title": "舞台",
     "stage.sub": "当前专辑打歌舞台 · B站可播",
     "stage.load": "加载 B 站舞台",
-    "members.title": "Members",
+    "members.title": "成员",
     "members.sub": "点击成员查看详细介绍",
     "members.search": "搜索名字、位置、MBTI…",
     "members.searchLabel": "搜索成员",
@@ -453,6 +650,12 @@ const I18N = {
     "members.era.blue-valentine": "Blue Valentine",
     "members.era.heavy-serenade": "Heavy Serenade",
     "members.facts": "小档案",
+    "members.gallery": "个人图集",
+    "members.galleryEmpty": "暂无收录写真。",
+    "members.stages": "个人舞台",
+    "members.stagesEmpty": "暂无收录直拍舞台。",
+    "members.stagePlay": "播放 B 站直拍",
+    "members.stageOpen": "在哔哩哔哩打开",
     "members.memes": "热梗图鉴",
     "members.memePlay": "播放 B 站片段",
     "members.memeOpen": "在哔哩哔哩打开",
@@ -468,9 +671,13 @@ const I18N = {
     "voyage.sub": "FIELD → MIXX → MIXXTOPIA：按出航顺序，每站一种风格",
     "voyage.lead":
       "传说在无限想象的尽头，有一座梦想成真的乌托邦——MIXXTOPIA。现实世界 FIELD 的六位少女被磁力牵引，推开通往想象界 MIXX 的门；她们对抗抹杀多样性的 MONOPOLE，与粉丝 NSWER 一起，把「乌托邦」从目的地改写成共同建造的旅程。",
-    "voyage.mapLabel": "航行地图 · 按出航顺序",
-    "voyage.pickStop": "点选航线上的地点，查看该站风格与对应曲目。",
+    "voyage.mapLabel": "乌托邦世界地图 · 点选地点",
+    "voyage.pickStop": "点选地图上的地点，查看创作理念、音乐风格与概念核心成员。",
     "voyage.songsLabel": "本站曲目 · 点击跳转作品",
+    "voyage.conceptLabel": "创作理念",
+    "voyage.styleLabel": "音乐风格",
+    "voyage.focalLabel": "概念核心成员",
+    "voyage.openAlbum": "进入本站专辑",
     "voyage.note":
       "世界观整理自官方叙事与粉丝百科公开资料，属同人导览，非官方设定书。点击曲目可跳转试听。",
     "dossier.digital": "数字单曲",
@@ -497,7 +704,7 @@ const I18N = {
     "dossier.unitMillion": "M",
     "dossier.peak": "峰值",
     "dossier.scoreHint": "由销量、榜单峰值与流媒体加权估算，非媒体评委打分。",
-    "fav.title": "Your Favorites",
+    "fav.title": "你的最爱",
     "fav.sub": "本地保存，刷新后仍会保留",
     "fav.empty": "还没有最爱成员，去成员区点一点心吧。",
     "footer.note": "与官方无关",
@@ -517,10 +724,15 @@ const I18N = {
     "hero.line": "Six ways of loving — rising together on one staff.",
     "hero.cta": "Explore Members",
     "boot.role": "Hello Nswer",
-    "boot.enter": "Enter",
-    "boot.ready": "Docked. Tap confirm to begin.",
+    "boot.enter": "Enter site",
+    "boot.ready": "Tap a cover to open that album — or enter without picking.",
     "hero.ctaStage": "Stage",
     "hero.ctaAlbum": "Heavy Serenade",
+    "nav.members": "Members",
+    "nav.voyage": "Voyage",
+    "nav.stage": "Stage",
+    "nav.album": "Album",
+    "nav.favorites": "Favorites",
     "stage.title": "Stage",
     "stage.sub": "Stage videos for the current album · via Bilibili",
     "stage.load": "Load Bilibili stage",
@@ -537,6 +749,12 @@ const I18N = {
     "members.era.blue-valentine": "Blue Valentine",
     "members.era.heavy-serenade": "Heavy Serenade",
     "members.facts": "Quick facts",
+    "members.gallery": "Photo gallery",
+    "members.galleryEmpty": "No portraits yet.",
+    "members.stages": "Personal stages",
+    "members.stagesEmpty": "No fancam stages yet.",
+    "members.stagePlay": "Play Bilibili fancam",
+    "members.stageOpen": "Open on Bilibili",
     "members.memes": "Famous bits",
     "members.memePlay": "Play Bilibili clip",
     "members.memeOpen": "Open on Bilibili",
@@ -552,9 +770,13 @@ const I18N = {
     "voyage.sub": "FIELD → MIXX → MIXXTOPIA: each stop, a different style — in sailing order",
     "voyage.lead":
       "Legend says at the end of infinite imagination lies MIXXTOPIA — a utopia where dreams come true. Drawn by magnetism from the real world FIELD, six girls open the doors to MIXX, defy MONOPOLE’s war on diversity, and rewrite utopia with NSWER as a journey to build — not just a destination.",
-    "voyage.mapLabel": "Voyage map · sailing order",
-    "voyage.pickStop": "Pick a stop on the route to see its style and songs.",
+    "voyage.mapLabel": "Utopia world map · tap a place",
+    "voyage.pickStop": "Pick a place on the map for concept, style, and core member portraits.",
     "voyage.songsLabel": "Songs at this stop · tap to open",
+    "voyage.conceptLabel": "Creative concept",
+    "voyage.styleLabel": "Music style",
+    "voyage.focalLabel": "Concept-core members",
+    "voyage.openAlbum": "Open this album",
     "voyage.note":
       "Lore compiled from official storytelling and public fan wikis — a fan guide, not an official setting bible. Tap a song to jump to listening.",
     "dossier.digital": "Digital single",

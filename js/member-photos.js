@@ -105,3 +105,42 @@ function availablePhotoEras(memberId) {
     return pack && pack.photos && pack.photos[memberId];
   });
 }
+
+/** All era portraits for a member — used by the personal gallery */
+function memberGalleryItems(memberId, lang) {
+  lang = lang || "zh";
+  const items = [];
+  const seen = {};
+  Object.keys(MEMBER_PHOTO_ERAS).forEach(function (era) {
+    const pack = MEMBER_PHOTO_ERAS[era];
+    const src = pack && pack.photos && pack.photos[memberId];
+    if (!src || seen[src]) return;
+    seen[src] = true;
+    items.push({
+      era: era,
+      src: src,
+      label:
+        (pack.credit && (pack.credit[lang] || pack.credit.en)) || era,
+      short:
+        era === "debut-wave"
+          ? "Debut"
+          : era === "fe3o4"
+            ? "Fe₃O₄"
+            : era === "blue-valentine"
+              ? "Blue Valentine"
+              : era === "heavy-serenade"
+                ? "Heavy Serenade"
+                : era,
+    });
+  });
+  const fallback = "assets/members/" + memberId + ".jpg";
+  if (!seen[fallback]) {
+    items.push({
+      era: "portrait",
+      src: fallback,
+      label: lang === "zh" ? "个人写真" : "Portrait",
+      short: lang === "zh" ? "Portrait" : "Portrait",
+    });
+  }
+  return items;
+}
