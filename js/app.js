@@ -35,6 +35,8 @@
   const tracklist = document.getElementById("tracklist");
   const langToggle = document.getElementById("langToggle");
   const header = document.querySelector(".site-header");
+  const navToggle = document.getElementById("navToggle");
+  const siteNav = document.getElementById("siteNav");
   const videoPicks = document.getElementById("videoPicks");
   const qqPlayer = document.getElementById("qqPlayer");
   const qqLoadBtn = document.getElementById("qqLoadBtn");
@@ -505,10 +507,18 @@
         (stage.label[lang] || stage.label.en) +
         "</small>";
       btn.addEventListener("click", () => {
+        if (stage.bvid === activeStageId && stageReady) {
+          syncStagePicks();
+          updateStageCaption();
+          return;
+        }
         activeStageId = stage.bvid;
         syncStagePicks();
         updateStageCaption();
-        loadStage(stageReady);
+        // Only hot-swap once the player has been loaded for this album
+        if (stageReady) {
+          loadStage(true);
+        }
       });
       stagePicks.appendChild(btn);
     });
@@ -524,16 +534,23 @@
       syncStagePicks();
       return;
     }
-    const params = new URLSearchParams({
-      isOutside: "true",
-      bvid: activeStageId,
-      high_quality: "1",
-      danmaku: "0",
-      as_wide: "1",
-      autoplay: autoplay ? "1" : "0",
-    });
-    stagePlayer.src =
-      "https://player.bilibili.com/player.html?" + params.toString();
+    const next =
+      "https://player.bilibili.com/player.html?" +
+      new URLSearchParams({
+        isOutside: "true",
+        bvid: activeStageId,
+        high_quality: "1",
+        danmaku: "0",
+        as_wide: "1",
+        autoplay: autoplay ? "1" : "0",
+      }).toString();
+    // Avoid tearing down the frame if we're already showing this video
+    if (stageReady && stagePlayer.src.indexOf("bvid=" + activeStageId) !== -1) {
+      stageFrame.classList.add("is-loaded");
+      syncStagePicks();
+      return;
+    }
+    stagePlayer.src = next;
     stageFrame.classList.add("is-loaded");
     stageReady = true;
     syncStagePicks();
@@ -583,6 +600,14 @@
     albumSwitchBtn.setAttribute("aria-expanded", String(open));
   }
 
+  function setNavOpen(open) {
+    if (!header || !navToggle) return;
+    header.classList.toggle("nav-open", open);
+    navToggle.setAttribute("aria-expanded", String(open));
+    navToggle.setAttribute("aria-label", open ? t("nav.close") : t("nav.open"));
+    document.body.classList.toggle("nav-open", open);
+  }
+
   function selectAlbum(id, scrollToAlbum, opts) {
     opts = opts || {};
     const album = ALBUMS.find((a) => a.id === id);
@@ -603,7 +628,8 @@
       buildStagePicks();
       buildTracklist();
       observeTracks();
-      loadStage(false);
+      // Keep players unloaded until user taps 加载；song switches after that hot-swap
+      updateStageCaption();
       refreshMemberPhotos();
       renderAlbumDossier();
       if (scrollToAlbum) {
@@ -1925,7 +1951,20 @@
   function loadQq() {
     const song = activeSong();
     if (!song) return;
-    qqPlayer.src = qqEmbedUrl(song);
+    const next = qqEmbedUrl(song);
+    // Same song already in the frame — keep the iframe, just sync UI
+    if (
+      qqReady &&
+      qqPlayer.getAttribute("src") &&
+      qqPlayer.src.indexOf("songid=" + encodeURIComponent(song.songId)) !== -1
+    ) {
+      qqFrame.classList.add("is-loaded");
+      updateQqOpenLink();
+      markPlayingTrack();
+      syncVideoPicks();
+      return;
+    }
+    qqPlayer.src = next;
     qqFrame.classList.add("is-loaded");
     qqReady = true;
     updateQqOpenLink();
@@ -1934,19 +1973,33 @@
   }
 
   function playQqSong(songId) {
+    const changed = songId !== activeSongId;
     activeSongId = songId;
+    syncVideoPicks();
+    updateQqOpenLink();
+    markPlayingTrack();
+
     const play = function () {
-      loadQq();
+      if (!qqReady || changed) {
+        loadQq();
+      }
     };
-    if (typeof window.nmixxSailTo === "function") {
-      window.nmixxSailTo("#album").then(play);
-    } else {
-      document.getElementById("album").scrollIntoView({
-        behavior: "smooth",
-        block: "start",
-      });
-      play();
+
+    // First open or first load: sail to the player. Later song switches stay put.
+    if (!qqReady) {
+      if (typeof window.nmixxSailTo === "function") {
+        window.nmixxSailTo("#album").then(play);
+      } else {
+        document.getElementById("album").scrollIntoView({
+          behavior: "smooth",
+          block: "start",
+        });
+        play();
+      }
+      return;
     }
+
+    play();
   }
 
   function syncVideoPicks() {
@@ -2023,6 +2076,12 @@
     lang = lang === "zh" ? "en" : "zh";
     localStorage.setItem(LANG_KEY, lang);
     applyI18n();
+    if (navToggle) {
+      navToggle.setAttribute(
+        "aria-label",
+        header.classList.contains("nav-open") ? t("nav.close") : t("nav.open")
+      );
+    }
     if (activeId) fillPanel(MEMBERS.find((m) => m.id === activeId));
     renderFavorites();
     buildVideoPicks();
@@ -2036,12 +2095,36 @@
 
   albumSwitchBtn.addEventListener("click", (e) => {
     e.stopPropagation();
+    setNavOpen(false);
     setAlbumMenuOpen(albumMenu.hidden);
   });
+
+  if (navToggle) {
+    navToggle.addEventListener("click", (e) => {
+      e.stopPropagation();
+      setAlbumMenuOpen(false);
+      setNavOpen(!header.classList.contains("nav-open"));
+    });
+  }
+
+  if (siteNav) {
+    siteNav.querySelectorAll("a").forEach(function (link) {
+      link.addEventListener("click", function () {
+        setNavOpen(false);
+      });
+    });
+  }
 
   document.addEventListener("click", (e) => {
     if (!albumMenu.hidden && !e.target.closest(".album-switch")) {
       setAlbumMenuOpen(false);
+    }
+    if (
+      header &&
+      header.classList.contains("nav-open") &&
+      !e.target.closest(".site-header")
+    ) {
+      setNavOpen(false);
     }
   });
 
@@ -2056,6 +2139,10 @@
       }
       if (!albumMenu.hidden) {
         setAlbumMenuOpen(false);
+        return;
+      }
+      if (header && header.classList.contains("nav-open")) {
+        setNavOpen(false);
         return;
       }
       if (panel.classList.contains("is-open")) closePanel();
@@ -2097,5 +2184,5 @@
     }
   }
   renderAlbumDossier();
-  loadStage(false);
+  updateStageCaption();
 })();

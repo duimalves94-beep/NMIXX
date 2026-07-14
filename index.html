@@ -2,7 +2,7 @@
 <html lang="zh-CN">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <title>NMIXX — Heavy Serenade</title>
     <meta
       name="description"
@@ -67,7 +67,19 @@
 
     <header class="site-header">
       <a class="logo" href="#top" aria-label="NMIXX 首页">NMIXX</a>
-      <nav class="nav" aria-label="主导航">
+      <button
+        type="button"
+        class="nav-toggle"
+        id="navToggle"
+        aria-expanded="false"
+        aria-controls="siteNav"
+        aria-label="打开导航"
+      >
+        <span class="nav-toggle-bar" aria-hidden="true"></span>
+        <span class="nav-toggle-bar" aria-hidden="true"></span>
+        <span class="nav-toggle-bar" aria-hidden="true"></span>
+      </button>
+      <nav class="nav" id="siteNav" aria-label="主导航">
         <a href="#members" data-i18n="nav.members">成员</a>
         <a href="#voyage" data-i18n="nav.voyage">航行</a>
         <a href="#stage" data-i18n="nav.stage">舞台</a>
@@ -84,7 +96,7 @@
             aria-controls="albumMenu"
             data-i18n="album.switch"
           >
-            专辑切换
+            作品切换
           </button>
           <div class="album-menu" id="albumMenu" role="listbox" hidden></div>
         </div>
