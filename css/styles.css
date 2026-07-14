@@ -58,6 +58,19 @@ body.panel-open {
   overflow: hidden;
 }
 
+/* Keep page media from compositing above the member sheet (iframes) */
+body.panel-open .qq-frame iframe,
+body.panel-open .hero-stage iframe,
+body.panel-open .stage-player iframe {
+  visibility: hidden !important;
+}
+
+body.panel-open .qq-cover,
+body.panel-open .video-picks,
+body.panel-open .stage-picks {
+  visibility: hidden;
+}
+
 .noise {
   pointer-events: none;
   position: fixed;
@@ -1392,19 +1405,40 @@ a:hover {
 }
 
 /* Detail panel */
+.panel-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 68;
+  background: rgba(4, 10, 18, 0.72);
+  backdrop-filter: blur(5px);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.35s var(--ease);
+}
+
+.panel-backdrop.is-open {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.panel-backdrop[hidden] {
+  display: none !important;
+}
+
 .member-panel {
   position: fixed;
   inset: auto 0 0;
-  z-index: 45;
+  z-index: 70;
   display: grid;
   grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.2fr);
   grid-template-rows: minmax(0, 1fr);
   max-height: min(92vh, 900px);
   background: linear-gradient(135deg, #122538 0%, #0c1a2b 100%);
   border-top: 1px solid var(--line);
-  box-shadow: 0 -24px 60px rgba(0, 0, 0, 0.35);
+  box-shadow: 0 -24px 60px rgba(0, 0, 0, 0.45);
   transform: translateY(110%);
   transition: transform 0.5s var(--ease);
+  isolation: isolate;
 }
 
 .member-panel.is-open {
@@ -1560,11 +1594,14 @@ a:hover {
 }
 
 .panel-body {
+  position: relative;
+  z-index: 1;
   padding: 1.75rem clamp(1.25rem, 3vw, 2.5rem) 1.5rem;
   min-height: 0;
   overflow-y: auto;
   overscroll-behavior: contain;
   -webkit-overflow-scrolling: touch;
+  background: linear-gradient(180deg, #122538 0%, #0d1b2c 100%);
 }
 
 .panel-kicker {
@@ -1752,7 +1789,7 @@ a:hover {
 .gallery-lightbox {
   position: fixed;
   inset: 0;
-  z-index: 80;
+  z-index: 90;
   display: grid;
   place-items: center;
   gap: 0.75rem;

@@ -5,6 +5,7 @@
 
   const rail = document.getElementById("memberRail");
   const panel = document.getElementById("memberPanel");
+  const panelBackdrop = document.getElementById("panelBackdrop");
   const panelPortrait = document.getElementById("panelPortrait");
   const panelInitial = document.getElementById("panelInitial");
   const panelPhoto = document.getElementById("panelPhoto");
@@ -1826,12 +1827,18 @@
     activeId = id;
     fillPanel(member);
     panel.hidden = false;
+    if (panelBackdrop) {
+      panelBackdrop.hidden = false;
+      requestAnimationFrame(() => panelBackdrop.classList.add("is-open"));
+    }
     requestAnimationFrame(() => {
       panel.classList.add("is-open");
       const body = panel.querySelector(".panel-body");
       if (body) body.scrollTop = 0;
     });
     document.body.classList.add("panel-open");
+    setNavOpen(false);
+    setAlbumMenuOpen(false);
     renderRail();
     panelClose.focus();
   }
@@ -1839,11 +1846,15 @@
   function closePanel() {
     closeGalleryLightbox();
     panel.classList.remove("is-open");
+    if (panelBackdrop) panelBackdrop.classList.remove("is-open");
     document.body.classList.remove("panel-open");
     activeId = null;
     renderRail();
     window.setTimeout(() => {
-      if (!panel.classList.contains("is-open")) panel.hidden = true;
+      if (!panel.classList.contains("is-open")) {
+        panel.hidden = true;
+        if (panelBackdrop) panelBackdrop.hidden = true;
+      }
     }, 480);
   }
 
@@ -2043,6 +2054,12 @@
   }
 
   panelClose.addEventListener("click", closePanel);
+  if (panelBackdrop) {
+    panelBackdrop.addEventListener("click", closePanel);
+  }
+  panel.addEventListener("click", (e) => {
+    if (e.target === panel) closePanel();
+  });
   if (galleryLightboxClose) {
     galleryLightboxClose.addEventListener("click", closeGalleryLightbox);
   }
@@ -2151,10 +2168,6 @@
     if (galleryLightbox && !galleryLightbox.hidden) return;
     if (e.key === "ArrowLeft") stepMember(-1);
     if (e.key === "ArrowRight") stepMember(1);
-  });
-
-  panel.addEventListener("click", (e) => {
-    if (e.target === panel) closePanel();
   });
 
   window.addEventListener(
