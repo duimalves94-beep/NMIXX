@@ -21,9 +21,9 @@
   --hero-veil-a: rgba(8, 16, 28, 0.55);
   --hero-veil-b: rgba(12, 28, 45, 0.25);
   --hero-mid: #3a6184;
-  --font-display: "Cormorant Garamond", "Times New Roman", serif;
-  --font-ui: "Sora", "Noto Sans SC", sans-serif;
-  --font-cn: "Noto Sans SC", "Sora", sans-serif;
+  --font-display: "Cormorant Garamond", "Songti SC", "SimSun", "Times New Roman", serif;
+  --font-ui: "Sora", "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif;
+  --font-cn: "Noto Sans SC", "PingFang SC", "Microsoft YaHei", "Sora", sans-serif;
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
   --header-h: 4.25rem;
 }
