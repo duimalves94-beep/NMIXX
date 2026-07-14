@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>NMIXX — Heavy Serenade</title>
+    <meta
+      name="description"
+      content="NMIXX 成员介绍 · Heavy Serenade 概念站"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Noto+Sans+SC:wght@300;400;500;600&family=Sora:wght@300;400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/styles.css" />
+    <link rel="stylesheet" href="css/fx.css" />
+    <link rel="stylesheet" href="css/boot.css" />
+    <link rel="stylesheet" href="css/transit.css" />
+    <link rel="stylesheet" href="css/album-load.css" />
+  </head>
+  <body class="is-booting">
+    <div
+      class="voyage-boot"
+      id="voyageBoot"
+      role="dialog"
+      aria-modal="true"
+      aria-busy="true"
+      aria-labelledby="bootRole"
+      aria-describedby="bootStatus"
+    >
+      <div class="boot-world" aria-hidden="true">
+        <div class="boot-sky">
+          <div class="boot-stars"></div>
+          <div class="boot-sky-haze"></div>
+        </div>
+
+        <div class="boot-horizon-scene">
+          <div class="boot-island-layer">
+            <div class="boot-island-aura"></div>
+            <img
+              class="boot-island-img"
+              src="assets/voyage/boot-island.webp"
+              alt=""
+              width="1200"
+              height="1060"
+              decoding="async"
+            />
+            <div class="boot-island-mist"></div>
+            <div class="boot-island-reflect" aria-hidden="true">
+              <img
+                src="assets/voyage/boot-island.webp"
+                alt=""
+                width="1200"
+                height="1060"
+                decoding="async"
+              />
+            </div>
+          </div>
+        </div>
+
+        <div class="boot-sea">
+          <div class="boot-horizon-line"></div>
+          <div class="boot-flow boot-flow-a"></div>
+          <div class="boot-flow boot-flow-b"></div>
+          <div class="boot-flow boot-flow-c"></div>
+          <div class="boot-swell boot-swell-a"></div>
+          <div class="boot-swell boot-swell-b"></div>
+          <div class="boot-swell boot-swell-c"></div>
+          <div class="boot-wake"></div>
+          <div class="boot-glint"></div>
+        </div>
+
+        <div class="boot-deck">
+          <div class="boot-rail"></div>
+          <div class="boot-bow"></div>
+        </div>
+        <div class="boot-vignette"></div>
+      </div>
+      <div class="boot-hud">
+        <p class="boot-role" id="bootRole">Hello Nswer</p>
+        <p class="boot-status" id="bootStatus">
+          俯视前方的海面，浪纹正向岛屿涌去…
+        </p>
+        <div class="boot-progress" aria-hidden="true">
+          <div class="boot-progress-bar"></div>
+        </div>
+        <p class="boot-pct">0%</p>
+        <button type="button" class="boot-enter" id="bootEnter">确认进入</button>
+      </div>
+    </div>
+    <script src="js/boot.js"></script>
+    <script src="js/transit.js"></script>
+
+    <div class="noise" aria-hidden="true"></div>
+    <div class="ice-glow" aria-hidden="true"></div>
+    <div class="ambient-fx" id="ambientFx" aria-hidden="true"></div>
+
+    <header class="site-header">
+      <a class="logo" href="#top" aria-label="NMIXX 首页">NMIXX</a>
+      <nav class="nav" aria-label="主导航">
+        <a href="#members">Members</a>
+        <a href="#voyage">Voyage</a>
+        <a href="#stage">Stage</a>
+        <a href="#album">Album</a>
+        <a href="#favorites">Favorites</a>
+      </nav>
+      <div class="header-actions">
+        <div class="album-switch">
+          <button
+            type="button"
+            class="album-switch-btn"
+            id="albumSwitchBtn"
+            aria-expanded="false"
+            aria-controls="albumMenu"
+            data-i18n="album.switch"
+          >
+            专辑切换
+          </button>
+          <div class="album-menu" id="albumMenu" role="listbox" hidden></div>
+        </div>
+        <button
+          type="button"
+          class="lang-btn"
+          id="langToggle"
+          aria-label="切换语言"
+        >
+          EN
+        </button>
+      </div>
+    </header>
+
+    <main id="top">
+      <section class="hero" aria-labelledby="hero-brand">
+        <div class="hero-veil" aria-hidden="true"></div>
+        <div class="hero-layout">
+          <div class="hero-content">
+            <p class="hero-eyebrow" data-i18n="hero.eyebrow">5th Mini Album</p>
+            <h1 id="hero-brand" class="hero-brand">NMIXX</h1>
+            <p class="hero-line" data-i18n="hero.line">
+              在五线谱上，六种爱的音色一起响起。
+            </p>
+            <div class="hero-actions">
+              <a class="btn btn-primary" href="#members" data-i18n="hero.cta"
+                >探索成员</a
+              >
+              <a class="btn btn-ghost" href="#album" data-i18n="hero.ctaAlbum"
+                >Heavy Serenade</a
+              >
+            </div>
+          </div>
+
+          <div class="hero-stage" id="stage">
+            <div class="stage-picks" id="stagePicks" role="tablist"></div>
+            <div class="stage-player media-frame video-frame" id="stageFrame">
+              <iframe
+                id="stagePlayer"
+                title="NMIXX Stage"
+                src=""
+                scrolling="no"
+                border="0"
+                frameborder="no"
+                framespacing="0"
+                allowfullscreen="true"
+                allow="autoplay; fullscreen; picture-in-picture"
+                loading="lazy"
+                referrerpolicy="no-referrer-when-downgrade"
+              ></iframe>
+              <button
+                type="button"
+                class="media-load"
+                id="stageLoadBtn"
+                data-i18n="stage.load"
+              >
+                加载打歌舞台
+              </button>
+            </div>
+            <p class="stage-caption" id="stageCaption"></p>
+          </div>
+        </div>
+        <div class="hero-scroll" aria-hidden="true">
+          <span></span>
+        </div>
+      </section>
+
+      <section class="voyage" id="voyage" aria-labelledby="voyage-title">
+        <div class="section-head">
+          <h2 id="voyage-title" data-i18n="voyage.title">乌托邦航行</h2>
+          <p data-i18n="voyage.sub">
+            FIELD → MIXX → MIXXTOPIA：按出航顺序，每站一种风格
+          </p>
+        </div>
+        <p class="voyage-lead" data-i18n="voyage.lead">
+          传说在无限想象的尽头，有一座梦想成真的乌托邦——MIXXTOPIA。现实世界
+          FIELD 的六位少女被磁力牵引，推开通往想象界 MIXX
+          的门；她们对抗抹杀多样性的 MONOPOLE，与粉丝 NSWER
+          一起，把「乌托邦」从目的地改写成共同建造的旅程。
+        </p>
+
+        <div class="voyage-chart">
+          <div class="voyage-route-wrap">
+            <p class="voyage-route-label" data-i18n="voyage.mapLabel">
+              航行地图 · 按出航顺序
+            </p>
+            <ol class="voyage-route" id="voyageRoute" role="list"></ol>
+          </div>
+          <article class="voyage-panel" id="voyagePanel" aria-live="polite">
+            <p class="voyage-panel-placeholder" data-i18n="voyage.pickStop">
+              点选航线上的地点，查看该站风格与对应曲目。
+            </p>
+          </article>
+        </div>
+
+        <p class="voyage-note" data-i18n="voyage.note">
+          世界观整理自官方叙事与粉丝百科公开资料，属同人导览，非官方设定书。点击曲目可跳转试听。
+        </p>
+      </section>
+
+      <section class="members" id="members" aria-labelledby="members-title">
+        <div class="section-head">
+          <h2 id="members-title" data-i18n="members.title">Members</h2>
+          <p data-i18n="members.sub">点击成员查看详细介绍</p>
+        </div>
+
+        <div class="toolbar">
+          <label class="search-wrap">
+            <span class="sr-only" data-i18n="members.searchLabel">搜索成员</span>
+            <input
+              type="search"
+              id="memberSearch"
+              data-i18n-placeholder="members.search"
+              placeholder="搜索名字、位置、MBTI…"
+              autocomplete="off"
+            />
+          </label>
+          <div class="filter-row" role="group" aria-label="筛选">
+            <button type="button" class="chip is-active" data-filter="all">
+              All
+            </button>
+            <button type="button" class="chip" data-filter="vocal">
+              Vocal
+            </button>
+            <button type="button" class="chip" data-filter="dance">
+              Dance
+            </button>
+            <button type="button" class="chip" data-filter="rap">Rap</button>
+          </div>
+        </div>
+
+        <div class="member-rail" id="memberRail" role="list"></div>
+
+        <article
+          class="member-panel"
+          id="memberPanel"
+          aria-live="polite"
+          hidden
+        >
+          <button
+            type="button"
+            class="panel-close"
+            id="panelClose"
+            aria-label="关闭"
+          >
+            ×
+          </button>
+          <div class="panel-portrait" id="panelPortrait">
+            <img id="panelPhoto" alt="" />
+            <span id="panelInitial" aria-hidden="true"></span>
+            <p class="panel-photo-credit" id="panelPhotoCredit"></p>
+            <div class="panel-eras" id="panelEras" role="group" aria-label="写真时期"></div>
+          </div>
+          <div class="panel-body">
+            <p class="panel-kicker" id="panelKicker"></p>
+            <h3 class="panel-name" id="panelName"></h3>
+            <p class="panel-name-ko" id="panelNameKo"></p>
+            <p class="panel-positions" id="panelPositions"></p>
+            <dl class="panel-meta" id="panelMeta"></dl>
+            <p class="panel-bio" id="panelBio"></p>
+            <p class="panel-section-label" data-i18n="members.memes">热梗图鉴</p>
+            <ul class="panel-memes" id="panelMemes"></ul>
+            <p class="panel-section-label" data-i18n="members.facts">小档案</p>
+            <ul class="panel-facts" id="panelFacts"></ul>
+            <div class="panel-actions">
+              <button type="button" class="btn btn-primary" id="favBtn">
+                <span data-i18n="members.favAdd">加入最爱</span>
+              </button>
+              <div class="panel-nav">
+                <button type="button" class="btn btn-ghost" id="prevMember">
+                  ←
+                </button>
+                <button type="button" class="btn btn-ghost" id="nextMember">
+                  →
+                </button>
+              </div>
+            </div>
+          </div>
+        </article>
+      </section>
+
+      <section class="album" id="album" aria-labelledby="album-title">
+        <div class="album-bg" aria-hidden="true"></div>
+        <div class="fx-stage" id="fxStage" aria-hidden="true"></div>
+        <div class="section-head">
+          <h2 id="album-title">Heavy Serenade</h2>
+          <p id="albumSub" data-i18n="album.sub">
+            第五张迷你专辑 · 2026.05.11 · 黑白五线谱上的彩色小夜曲
+          </p>
+          <p class="album-blurb" id="albumBlurb"></p>
+        </div>
+
+        <div class="album-body">
+          <aside class="album-dossier" id="albumDossier" aria-labelledby="dossierTitle">
+            <div class="dossier-head">
+              <h3 id="dossierTitle" data-i18n="dossier.title">专辑成绩</h3>
+              <p class="dossier-note" data-i18n="dossier.note">
+                销量 / 流媒体 / 榜单综合概览（约 2026 年中公开数据，四舍五入）
+              </p>
+            </div>
+            <div class="dossier-kpis" id="dossierKpis"></div>
+            <div class="dossier-charts">
+              <figure class="dossier-chart">
+                <figcaption data-i18n="dossier.salesChart">实体销量</figcaption>
+                <div class="chart-bars" id="salesChart" role="img"></div>
+              </figure>
+              <figure class="dossier-chart">
+                <figcaption data-i18n="dossier.streamChart">全球流媒体</figcaption>
+                <div class="chart-bars" id="streamChart" role="img"></div>
+              </figure>
+              <figure class="dossier-chart dossier-chart-wide">
+                <figcaption data-i18n="dossier.rankChart">主要榜单峰值</figcaption>
+                <div class="chart-ranks" id="rankChart" role="list"></div>
+              </figure>
+            </div>
+            <div class="dossier-score" id="dossierScore"></div>
+            <p class="dossier-copy" id="dossierCopy"></p>
+          </aside>
+
+          <div class="listen-layout">
+            <div class="listen-stage">
+              <div class="video-picks" id="videoPicks" role="group"></div>
+              <div class="media-frame qq-frame">
+                <div class="qq-cover" id="qqCover" aria-hidden="true"></div>
+                <iframe
+                  id="qqPlayer"
+                  title="NMIXX on QQ Music"
+                  src=""
+                  allow="autoplay; encrypted-media"
+                  loading="lazy"
+                  referrerpolicy="strict-origin-when-cross-origin"
+                ></iframe>
+                <button
+                  type="button"
+                  class="media-load"
+                  id="qqLoadBtn"
+                  data-i18n="album.loadQq"
+                >
+                  加载 QQ 音乐
+                </button>
+              </div>
+              <p class="listen-note" data-i18n="album.qqNote">
+                QQ 音乐正版音源试听（需账号/地区支持）。官方 MV 视频暂未在 QQ 音乐上架。
+              </p>
+              <a
+                class="qq-open"
+                id="qqOpenLink"
+                href="https://y.qq.com/n/ryqq/songDetail/003Sl3JF2IbA7n"
+                target="_blank"
+                rel="noopener"
+                data-i18n="album.openQq"
+              >
+                在 QQ 音乐打开
+              </a>
+            </div>
+
+            <div class="listen-tracks">
+              <p class="tracks-label" data-i18n="album.tracksLabel">
+                曲目 · 点击可播放 QQ 音乐
+              </p>
+              <ol class="tracklist" id="tracklist"></ol>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="favorites" id="favorites" aria-labelledby="fav-title">
+        <div class="section-head">
+          <h2 id="fav-title" data-i18n="fav.title">Your Favorites</h2>
+          <p data-i18n="fav.sub">本地保存，刷新后仍会保留</p>
+        </div>
+        <div class="fav-list" id="favList"></div>
+        <p class="fav-empty" id="favEmpty" data-i18n="fav.empty">
+          还没有最爱成员，去成员区点一点心吧。
+        </p>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <p>
+        Fan-made tribute · NMIXX ·
+        <span data-i18n="footer.note">与官方无关</span>
+      </p>
+      <a href="https://nmixx.jype.com/" target="_blank" rel="noopener"
+        >Official Site</a
+      >
+    </footer>
+
+    <script src="js/albums.js"></script>
+    <script src="js/album-stats.js"></script>
+    <script src="js/voyage-map.js"></script>
+    <script src="js/member-photos.js"></script>
+    <script src="js/album-load.js"></script>
+    <script src="js/data.js"></script>
+    <script src="js/fx.js"></script>
+    <script src="js/app.js"></script>
+  </body>
+</html>

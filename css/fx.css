@@ -1,0 +1,565 @@
+/* Album-reactive motion — intentional, not noisy */
+.ambient-fx,
+.fx-stage {
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.ambient-fx {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  opacity: 0.55;
+}
+
+.fx-stage {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+
+.album > *:not(.album-bg):not(.fx-stage) {
+  position: relative;
+  z-index: 1;
+}
+
+.album-bg {
+  background: radial-gradient(
+    ellipse at center,
+    color-mix(in srgb, var(--ember) 18%, transparent),
+    transparent 65%
+  );
+  transition: background 0.6s var(--ease);
+}
+
+.fx-particle,
+.fx-shape,
+.fx-ray,
+.fx-wave,
+.fx-grid,
+.fx-ring,
+.fx-streak,
+.fx-shard,
+.fx-star,
+.fx-crystal,
+.fx-bubble,
+.fx-staff,
+.fx-note {
+  position: absolute;
+  will-change: transform, opacity;
+}
+
+/* —— AD MARE / O.O : ocean —— */
+.fx-fx-ad-mare .fx-bubble {
+  border-radius: 50%;
+  border: 1px solid color-mix(in srgb, var(--ice) 55%, transparent);
+  background: radial-gradient(
+    circle at 30% 30%,
+    color-mix(in srgb, var(--ice-bright) 35%, transparent),
+    transparent 70%
+  );
+  animation: fxBubbleRise var(--dur, 9s) linear infinite;
+  animation-delay: var(--delay, 0s);
+}
+
+.fx-fx-ad-mare .fx-wave {
+  left: -10%;
+  width: 120%;
+  height: 80px;
+  bottom: var(--y, 8%);
+  opacity: 0.22;
+  background: radial-gradient(
+    60% 100% at 50% 100%,
+    color-mix(in srgb, var(--ice) 40%, transparent),
+    transparent 70%
+  );
+  animation: fxWaveDrift var(--dur, 7s) ease-in-out infinite alternate;
+  animation-delay: var(--delay, 0s);
+}
+
+@keyframes fxBubbleRise {
+  0% {
+    transform: translate3d(0, 20px, 0) scale(0.7);
+    opacity: 0;
+  }
+  12% {
+    opacity: 0.7;
+  }
+  100% {
+    transform: translate3d(var(--drift, 20px), -110vh, 0) scale(1.1);
+    opacity: 0;
+  }
+}
+
+@keyframes fxWaveDrift {
+  from {
+    transform: translateX(-3%) scaleX(1);
+  }
+  to {
+    transform: translateX(3%) scaleX(1.04);
+  }
+}
+
+/* —— ENTWURF / DICE —— */
+.fx-fx-entwurf .fx-grid {
+  inset: -20%;
+  background-image:
+    linear-gradient(color-mix(in srgb, var(--ice) 14%, transparent) 1px, transparent 1px),
+    linear-gradient(90deg, color-mix(in srgb, var(--ice) 14%, transparent) 1px, transparent 1px);
+  background-size: 48px 48px;
+  opacity: 0.35;
+  animation: fxGridShift 18s linear infinite;
+  mask-image: radial-gradient(circle at 50% 40%, #000 20%, transparent 75%);
+}
+
+.fx-fx-entwurf .fx-shape {
+  width: var(--size, 18px);
+  height: var(--size, 18px);
+  border: 1px solid color-mix(in srgb, var(--ice-bright) 70%, transparent);
+  background: color-mix(in srgb, var(--ember) 18%, transparent);
+  animation: fxDiceTumble var(--dur, 8s) linear infinite;
+  animation-delay: var(--delay, 0s);
+}
+
+@keyframes fxGridShift {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(48px, 48px, 0);
+  }
+}
+
+@keyframes fxDiceTumble {
+  0% {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+    opacity: 0;
+  }
+  10% {
+    opacity: 0.85;
+  }
+  100% {
+    transform: translate3d(var(--dx, 40px), 110vh, 0) rotate(540deg);
+    opacity: 0;
+  }
+}
+
+/* —— expérgo —— */
+.fx-fx-expergo .fx-ring {
+  border-radius: 50%;
+  border: 1px solid color-mix(in srgb, var(--ice) 45%, transparent);
+  animation: fxRingPulse var(--dur, 6s) ease-out infinite;
+  animation-delay: var(--delay, 0s);
+}
+
+.fx-fx-expergo .fx-particle {
+  width: var(--size, 8px);
+  height: var(--size, 12px);
+  border-radius: 60% 40% 60% 40%;
+  background: color-mix(in srgb, var(--ember-soft) 55%, transparent);
+  filter: blur(0.2px);
+  animation: fxPetalFloat var(--dur, 11s) ease-in-out infinite;
+  animation-delay: var(--delay, 0s);
+}
+
+@keyframes fxRingPulse {
+  0% {
+    transform: scale(0.4);
+    opacity: 0.55;
+  }
+  100% {
+    transform: scale(1.8);
+    opacity: 0;
+  }
+}
+
+@keyframes fxPetalFloat {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) rotate(-8deg);
+    opacity: 0.25;
+  }
+  50% {
+    transform: translate3d(var(--dx, 24px), var(--dy, -40px), 0) rotate(12deg);
+    opacity: 0.8;
+  }
+}
+
+/* —— Midsummer —— */
+.fx-fx-midsummer .fx-ray {
+  left: 50%;
+  top: -10%;
+  width: 2px;
+  height: 70%;
+  transform-origin: top center;
+  background: linear-gradient(
+    to bottom,
+    color-mix(in srgb, var(--ice-bright) 55%, transparent),
+    transparent
+  );
+  opacity: 0.28;
+  animation: fxSunSpin 28s linear infinite;
+  animation-delay: var(--delay, 0s);
+}
+
+.fx-fx-midsummer .fx-particle {
+  width: var(--size, 4px);
+  height: var(--size, 4px);
+  border-radius: 50%;
+  background: var(--ice-bright);
+  box-shadow: 0 0 10px color-mix(in srgb, var(--ice) 50%, transparent);
+  animation: fxSparkle var(--dur, 3.5s) ease-in-out infinite;
+  animation-delay: var(--delay, 0s);
+}
+
+@keyframes fxSunSpin {
+  from {
+    transform: rotate(var(--rot, 0deg));
+  }
+  to {
+    transform: rotate(calc(var(--rot, 0deg) + 360deg));
+  }
+}
+
+@keyframes fxSparkle {
+  0%,
+  100% {
+    opacity: 0.15;
+    transform: scale(0.6);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.35);
+  }
+}
+
+/* —— Fe3O4: BREAK —— */
+.fx-fx-break .fx-shard {
+  width: var(--w, 40px);
+  height: 2px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    color-mix(in srgb, var(--ice) 80%, transparent),
+    transparent
+  );
+  animation: fxShardDrift var(--dur, 7s) linear infinite;
+  animation-delay: var(--delay, 0s);
+}
+
+.fx-fx-break .fx-particle {
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: var(--ember);
+  animation: fxEmberPop var(--dur, 4s) ease-out infinite;
+  animation-delay: var(--delay, 0s);
+}
+
+@keyframes fxShardDrift {
+  0% {
+    transform: translate3d(-20px, 0, 0) rotate(var(--rot, -20deg));
+    opacity: 0;
+  }
+  15% {
+    opacity: 0.7;
+  }
+  100% {
+    transform: translate3d(30vw, 40vh, 0) rotate(calc(var(--rot, -20deg) + 25deg));
+    opacity: 0;
+  }
+}
+
+@keyframes fxEmberPop {
+  0% {
+    transform: translate3d(0, 0, 0) scale(0.4);
+    opacity: 0;
+  }
+  20% {
+    opacity: 1;
+  }
+  100% {
+    transform: translate3d(var(--dx, 10px), -80px, 0) scale(0.2);
+    opacity: 0;
+  }
+}
+
+/* —— STICK OUT / See that? —— */
+.fx-fx-stick-out .fx-star {
+  width: var(--size, 3px);
+  height: var(--size, 3px);
+  border-radius: 50%;
+  background: var(--ice-bright);
+  box-shadow: 0 0 8px color-mix(in srgb, var(--ice) 70%, transparent);
+  animation: fxTwinkle var(--dur, 2.8s) ease-in-out infinite;
+  animation-delay: var(--delay, 0s);
+}
+
+.fx-fx-stick-out .fx-streak {
+  height: 1px;
+  width: var(--len, 80px);
+  background: linear-gradient(
+    90deg,
+    transparent,
+    var(--ice-bright),
+    transparent
+  );
+  opacity: 0;
+  animation: fxShootingStar var(--dur, 5s) linear infinite;
+  animation-delay: var(--delay, 0s);
+}
+
+@keyframes fxTwinkle {
+  0%,
+  100% {
+    opacity: 0.2;
+    transform: scale(0.7);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.4);
+  }
+}
+
+@keyframes fxShootingStar {
+  0%,
+  70% {
+    opacity: 0;
+    transform: translate3d(0, 0, 0) rotate(-28deg);
+  }
+  75% {
+    opacity: 0.9;
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(28vw, 18vh, 0) rotate(-28deg);
+  }
+}
+
+/* —— FORWARD —— */
+.fx-fx-forward .fx-streak {
+  height: 1px;
+  width: var(--len, 120px);
+  background: linear-gradient(
+    90deg,
+    transparent,
+    color-mix(in srgb, var(--ice) 80%, transparent),
+    transparent
+  );
+  animation: fxSpeedLine var(--dur, 2.4s) linear infinite;
+  animation-delay: var(--delay, 0s);
+}
+
+.fx-fx-forward .fx-ring {
+  left: 50%;
+  bottom: 12%;
+  width: min(70vw, 520px);
+  height: 2px;
+  margin-left: calc(min(70vw, 520px) / -2);
+  background: linear-gradient(
+    90deg,
+    transparent,
+    color-mix(in srgb, var(--ice) 50%, transparent),
+    transparent
+  );
+  animation: fxHorizonPulse 3.6s ease-in-out infinite;
+}
+
+@keyframes fxSpeedLine {
+  0% {
+    transform: translate3d(-30vw, 0, 0) scaleX(0.4);
+    opacity: 0;
+  }
+  20% {
+    opacity: 0.7;
+  }
+  100% {
+    transform: translate3d(60vw, 0, 0) scaleX(1.2);
+    opacity: 0;
+  }
+}
+
+@keyframes fxHorizonPulse {
+  0%,
+  100% {
+    opacity: 0.2;
+    transform: scaleX(0.85);
+  }
+  50% {
+    opacity: 0.7;
+    transform: scaleX(1.05);
+  }
+}
+
+/* —— Blue Valentine —— */
+.fx-fx-blue-valentine .fx-crystal {
+  width: 0;
+  height: 0;
+  border-left: var(--size, 5px) solid transparent;
+  border-right: var(--size, 5px) solid transparent;
+  border-bottom: calc(var(--size, 5px) * 1.8) solid
+    color-mix(in srgb, var(--ice-bright) 70%, transparent);
+  filter: drop-shadow(0 0 4px color-mix(in srgb, var(--ice) 40%, transparent));
+  animation: fxSnowFall var(--dur, 10s) linear infinite;
+  animation-delay: var(--delay, 0s);
+}
+
+.fx-fx-blue-valentine .fx-particle {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    color-mix(in srgb, var(--ember-soft) 70%, transparent),
+    transparent 70%
+  );
+  animation: fxFlameBreath var(--dur, 4.5s) ease-in-out infinite;
+  animation-delay: var(--delay, 0s);
+}
+
+@keyframes fxSnowFall {
+  0% {
+    transform: translate3d(0, -10vh, 0) rotate(0deg);
+    opacity: 0;
+  }
+  10% {
+    opacity: 0.85;
+  }
+  100% {
+    transform: translate3d(var(--drift, 30px), 110vh, 0) rotate(180deg);
+    opacity: 0;
+  }
+}
+
+@keyframes fxFlameBreath {
+  0%,
+  100% {
+    transform: scale(0.7);
+    opacity: 0.25;
+  }
+  50% {
+    transform: scale(1.25);
+    opacity: 0.7;
+  }
+}
+
+/* —— Heavy Serenade —— */
+.fx-fx-heavy-serenade .fx-staff {
+  position: absolute;
+  left: 0;
+  width: 100%;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    color-mix(in srgb, var(--ember-soft) 45%, transparent) 20%,
+    color-mix(in srgb, var(--ice) 40%, transparent) 50%,
+    color-mix(in srgb, var(--ember-soft) 45%, transparent) 80%,
+    transparent
+  );
+  opacity: 0.55;
+  animation: fxStaffShimmer var(--dur, 12s) ease-in-out infinite;
+  animation-delay: var(--delay, 0s);
+}
+
+.fx-fx-heavy-serenade .fx-note {
+  width: var(--size, 10px);
+  height: calc(var(--size, 10px) * 0.72);
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--ice-bright) 75%, var(--ember) 25%);
+  box-shadow: 0 0 10px color-mix(in srgb, var(--ember) 35%, transparent);
+  animation: fxNoteFloat var(--dur, 7s) ease-in-out infinite;
+  animation-delay: var(--delay, 0s);
+}
+
+.fx-fx-heavy-serenade .fx-note::after {
+  content: "";
+  position: absolute;
+  left: calc(var(--size, 10px) * 0.75);
+  bottom: 40%;
+  width: 1.5px;
+  height: calc(var(--size, 10px) * 1.8);
+  background: color-mix(in srgb, var(--ember-soft) 80%, transparent);
+}
+
+.fx-fx-heavy-serenade .fx-particle {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    color-mix(in srgb, var(--ember-soft) 65%, transparent),
+    transparent 70%
+  );
+  animation: fxFlameBreath var(--dur, 5s) ease-in-out infinite;
+  animation-delay: var(--delay, 0s);
+}
+
+@keyframes fxStaffShimmer {
+  0%,
+  100% {
+    opacity: 0.25;
+    transform: scaleX(0.92);
+  }
+  50% {
+    opacity: 0.7;
+    transform: scaleX(1);
+  }
+}
+
+@keyframes fxNoteFloat {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) rotate(-8deg);
+    opacity: 0.35;
+  }
+  50% {
+    transform: translate3d(8px, -18px, 0) rotate(8deg);
+    opacity: 0.9;
+  }
+}
+
+/* Tracklist polish when album section is active */
+.album .tracklist li.is-playable:hover .track-title,
+.album .tracklist li.is-playing .track-title {
+  letter-spacing: 0.02em;
+  transition: letter-spacing 0.35s var(--ease), color 0.25s;
+}
+
+.album .section-head h2 {
+  animation: fxTitleSheen 5.5s ease-in-out infinite;
+  background: linear-gradient(
+    100deg,
+    var(--ice-bright) 20%,
+    var(--ember-soft) 45%,
+    var(--ice-bright) 70%
+  );
+  background-size: 220% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+@keyframes fxTitleSheen {
+  0%,
+  100% {
+    background-position: 100% 50%;
+  }
+  50% {
+    background-position: 0% 50%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ambient-fx,
+  .fx-stage,
+  .album .section-head h2 {
+    animation: none !important;
+  }
+
+  .fx-stage *,
+  .ambient-fx * {
+    animation: none !important;
+    opacity: 0.25 !important;
+  }
+}

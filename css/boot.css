@@ -1,0 +1,705 @@
+/* First-person deck vista — island embedded on the horizon */
+body.is-booting {
+  overflow: hidden;
+}
+
+.voyage-boot {
+  position: fixed;
+  inset: 0;
+  z-index: 10000;
+  overflow: hidden;
+  background: #0a1826;
+  color: #e8f0f6;
+  perspective: 1200px;
+  transition: opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1),
+    visibility 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.voyage-boot.is-done {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.boot-world {
+  position: absolute;
+  inset: 0;
+  transform-origin: 50% 48%;
+  transform: scale(calc(1 + var(--sail, 0) * 0.1));
+  will-change: transform;
+}
+
+/* —— Sky matched to island light —— */
+.boot-sky {
+  position: absolute;
+  inset: 0 0 42% 0;
+  background:
+    radial-gradient(ellipse 90% 70% at 50% 100%, rgba(255, 196, 170, 0.55), transparent 55%),
+    radial-gradient(ellipse 55% 45% at 18% 35%, rgba(186, 160, 210, 0.35), transparent 60%),
+    radial-gradient(ellipse 50% 40% at 82% 28%, rgba(255, 180, 160, 0.28), transparent 55%),
+    linear-gradient(
+      180deg,
+      #1a2438 0%,
+      #3a4568 28%,
+      #7a7eaa 52%,
+      #c4a090 78%,
+      #d8b8a0 92%,
+      #b8c8d0 100%
+    );
+  overflow: hidden;
+  z-index: 0;
+}
+
+.boot-sky::before,
+.boot-sky::after {
+  content: "";
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(36px);
+  opacity: 0.55;
+  animation: bootCloud 28s ease-in-out infinite alternate;
+}
+
+.boot-sky::before {
+  width: 52vw;
+  height: 18vw;
+  top: 18%;
+  left: -12%;
+  background: rgba(255, 230, 220, 0.45);
+}
+
+.boot-sky::after {
+  width: 44vw;
+  height: 16vw;
+  top: 26%;
+  right: -10%;
+  background: rgba(210, 190, 230, 0.35);
+  animation-delay: -11s;
+}
+
+@keyframes bootCloud {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(4vw);
+  }
+}
+
+.boot-stars {
+  position: absolute;
+  inset: 0 0 40% 0;
+  background-image: radial-gradient(1.5px 1.5px at 14% 22%, rgba(255, 255, 255, 0.55), transparent),
+    radial-gradient(1px 1px at 40% 14%, rgba(255, 255, 255, 0.35), transparent),
+    radial-gradient(1.5px 1.5px at 70% 20%, rgba(255, 255, 255, 0.4), transparent),
+    radial-gradient(1px 1px at 88% 12%, rgba(255, 255, 255, 0.35), transparent);
+  opacity: 0.4;
+}
+
+.boot-sky-haze {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 45%;
+  background: linear-gradient(
+    180deg,
+    transparent,
+    rgba(216, 184, 160, 0.35) 40%,
+    rgba(180, 200, 210, 0.55) 100%
+  );
+  pointer-events: none;
+}
+
+/* —— Horizon band: island sits in the world, not as a photo card —— */
+.boot-horizon-scene {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 12%;
+  height: 48%;
+  z-index: 3;
+  pointer-events: none;
+  display: grid;
+  place-items: end center;
+  overflow: visible;
+}
+
+.boot-island-layer {
+  position: relative;
+  width: clamp(16rem, 58vw, 44rem);
+  transform: translateY(calc(18% - var(--sail, 0) * 6%))
+    scale(calc(0.62 + var(--sail, 0) * 0.72));
+  transform-origin: 50% 85%;
+  transition: transform 0.25s linear;
+  filter: drop-shadow(0 10px 28px rgba(20, 40, 70, 0.28));
+}
+
+.boot-island-aura {
+  position: absolute;
+  left: 8%;
+  right: 8%;
+  bottom: 8%;
+  height: 55%;
+  background: radial-gradient(
+    ellipse at 50% 70%,
+    rgba(180, 230, 255, 0.45),
+    rgba(255, 200, 180, 0.18) 45%,
+    transparent 72%
+  );
+  filter: blur(28px);
+  opacity: calc(0.45 + var(--sail, 0) * 0.4);
+  z-index: 0;
+  pointer-events: none;
+}
+
+.boot-island-img {
+  position: relative;
+  z-index: 2;
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+  object-position: center bottom;
+  /* dissolve edges into sky — no hard photo frame */
+  -webkit-mask-image: radial-gradient(
+    ellipse 78% 88% at 50% 58%,
+    #000 42%,
+    rgba(0, 0, 0, 0.85) 68%,
+    transparent 100%
+  );
+  mask-image: radial-gradient(
+    ellipse 78% 88% at 50% 58%,
+    #000 42%,
+    rgba(0, 0, 0, 0.85) 68%,
+    transparent 100%
+  );
+  animation: bootIslandDrift 6s ease-in-out infinite;
+  user-select: none;
+  pointer-events: none;
+}
+
+@keyframes bootIslandDrift {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-1.2%);
+  }
+}
+
+/* Fog where island meets ocean */
+.boot-island-mist {
+  position: absolute;
+  left: -8%;
+  right: -8%;
+  bottom: -2%;
+  height: 28%;
+  z-index: 3;
+  background:
+    radial-gradient(ellipse 50% 80% at 50% 80%, rgba(240, 248, 255, 0.7), transparent 70%),
+    radial-gradient(ellipse 40% 70% at 25% 90%, rgba(255, 220, 210, 0.45), transparent 70%),
+    radial-gradient(ellipse 40% 70% at 75% 90%, rgba(200, 220, 240, 0.4), transparent 70%);
+  filter: blur(10px);
+  opacity: 0.85;
+  pointer-events: none;
+  animation: bootMist 5s ease-in-out infinite;
+}
+
+@keyframes bootMist {
+  0%,
+  100% {
+    opacity: 0.65;
+    transform: scaleX(1);
+  }
+  50% {
+    opacity: 0.95;
+    transform: scaleX(1.04);
+  }
+}
+
+/* Soft reflection in the near water */
+.boot-island-reflect {
+  position: absolute;
+  left: 6%;
+  right: 6%;
+  top: 86%;
+  height: 38%;
+  z-index: 1;
+  overflow: hidden;
+  opacity: 0.28;
+  transform: scaleY(-1);
+  -webkit-mask-image: linear-gradient(180deg, #000 0%, transparent 75%);
+  mask-image: linear-gradient(180deg, #000 0%, transparent 75%);
+  filter: blur(3px) saturate(0.85);
+  pointer-events: none;
+}
+
+.boot-island-reflect img {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+  object-position: center bottom;
+  transform: translateY(-42%);
+}
+
+/* —— Ocean flowing under the island —— */
+.boot-sea {
+  position: absolute;
+  left: -18%;
+  right: -18%;
+  top: 46%;
+  bottom: 11%;
+  transform-origin: 50% 0%;
+  transform: perspective(720px) rotateX(58deg);
+  overflow: hidden;
+  background: linear-gradient(
+    180deg,
+    #9ec4d4 0%,
+    #5a9ab4 10%,
+    #2a6a88 28%,
+    #154a68 52%,
+    #0c2e48 78%,
+    #081a2a 100%
+  );
+  z-index: 2;
+}
+
+.boot-horizon-line {
+  position: absolute;
+  left: 5%;
+  right: 5%;
+  top: 0;
+  height: 3px;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 230, 210, 0.35) 20%,
+    rgba(240, 250, 255, 0.75) 50%,
+    rgba(255, 230, 210, 0.35) 80%,
+    transparent 100%
+  );
+  box-shadow: 0 0 32px rgba(200, 230, 245, 0.55);
+  z-index: 5;
+}
+
+.boot-flow {
+  position: absolute;
+  inset: -40% -20% -80%;
+  background-image:
+    repeating-linear-gradient(
+      180deg,
+      transparent 0 28px,
+      rgba(180, 220, 240, 0.16) 28px 30px,
+      transparent 30px 62px,
+      rgba(120, 180, 210, 0.12) 62px 64px
+    ),
+    repeating-linear-gradient(
+      12deg,
+      transparent 0 46px,
+      rgba(230, 245, 255, 0.09) 46px 48px
+    ),
+    repeating-linear-gradient(
+      -14deg,
+      transparent 0 70px,
+      rgba(90, 150, 185, 0.14) 70px 73px
+    );
+  background-size: 100% 220px, 180px 100%, 220px 100%;
+  animation: bootFlowY 4.5s linear infinite;
+  opacity: 0.9;
+  will-change: transform;
+}
+
+.boot-flow-b {
+  animation-duration: 7s;
+  animation-direction: reverse;
+  opacity: 0.55;
+  mix-blend-mode: soft-light;
+  background-image:
+    repeating-linear-gradient(
+      180deg,
+      transparent 0 40px,
+      rgba(255, 255, 255, 0.12) 40px 42px,
+      transparent 42px 90px
+    ),
+    radial-gradient(
+      ellipse 40% 20% at 30% 20%,
+      rgba(200, 235, 255, 0.18),
+      transparent 70%
+    );
+}
+
+.boot-flow-c {
+  animation-duration: 3.2s;
+  opacity: 0.42;
+  background-image: repeating-linear-gradient(
+    180deg,
+    transparent 0 18px,
+    rgba(150, 210, 235, 0.2) 18px 19px,
+    transparent 19px 38px
+  );
+  background-size: 100% 140px;
+}
+
+@keyframes bootFlowY {
+  from {
+    transform: translateY(-25%);
+  }
+  to {
+    transform: translateY(25%);
+  }
+}
+
+.boot-swell {
+  position: absolute;
+  left: -5%;
+  width: 110%;
+  height: 28%;
+  border-radius: 50%;
+  background: radial-gradient(
+    ellipse at center,
+    rgba(200, 235, 255, 0.24),
+    transparent 68%
+  );
+  filter: blur(8px);
+  animation: bootSwell 5s ease-in-out infinite;
+  pointer-events: none;
+}
+
+.boot-swell-a {
+  top: 18%;
+}
+
+.boot-swell-b {
+  top: 42%;
+  height: 34%;
+  animation-delay: -1.6s;
+  opacity: 0.75;
+}
+
+.boot-swell-c {
+  top: 68%;
+  height: 40%;
+  animation-delay: -3.2s;
+  opacity: 0.9;
+}
+
+@keyframes bootSwell {
+  0%,
+  100% {
+    transform: translateY(0) scaleX(1);
+    opacity: 0.45;
+  }
+  50% {
+    transform: translateY(8%) scaleX(1.08);
+    opacity: 0.85;
+  }
+}
+
+.boot-wake {
+  position: absolute;
+  left: 50%;
+  top: 8%;
+  bottom: -10%;
+  width: min(42vw, 18rem);
+  transform: translateX(-50%);
+  background: linear-gradient(
+    180deg,
+    transparent 0%,
+    rgba(230, 245, 255, 0.08) 20%,
+    rgba(200, 230, 250, 0.22) 55%,
+    rgba(240, 250, 255, 0.38) 100%
+  );
+  clip-path: polygon(42% 0, 58% 0, 100% 100%, 0 100%);
+  opacity: 0.55;
+  animation: bootWake 2.8s ease-in-out infinite;
+  pointer-events: none;
+  z-index: 3;
+}
+
+@keyframes bootWake {
+  0%,
+  100% {
+    opacity: 0.35;
+    filter: blur(2px);
+  }
+  50% {
+    opacity: 0.65;
+    filter: blur(1px);
+  }
+}
+
+.boot-glint {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    115deg,
+    transparent 30%,
+    rgba(255, 255, 255, 0.09) 48%,
+    transparent 62%
+  );
+  background-size: 200% 100%;
+  animation: bootGlint 6s linear infinite;
+  pointer-events: none;
+  mix-blend-mode: soft-light;
+  z-index: 4;
+}
+
+@keyframes bootGlint {
+  from {
+    background-position: 120% 0;
+  }
+  to {
+    background-position: -120% 0;
+  }
+}
+
+/* —— Deck —— */
+.boot-deck {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 20%;
+  z-index: 6;
+  transform-origin: 50% 100%;
+  transform: perspective(800px) rotateX(28deg);
+  background:
+    linear-gradient(180deg, transparent 0%, rgba(4, 10, 16, 0.4) 40%),
+    repeating-linear-gradient(
+      90deg,
+      #3d2818 0 22px,
+      #4e3522 22px 44px,
+      #2c1a10 44px 46px
+    );
+  box-shadow: inset 0 40px 50px rgba(0, 0, 0, 0.35);
+  animation: bootDeckBob 4s ease-in-out infinite;
+}
+
+.boot-deck::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(255, 220, 180, 0.06),
+    transparent 45%
+  );
+  pointer-events: none;
+}
+
+@keyframes bootDeckBob {
+  0%,
+  100% {
+    transform: perspective(800px) rotateX(28deg) translateY(0);
+  }
+  50% {
+    transform: perspective(800px) rotateX(26deg) translateY(1%);
+  }
+}
+
+.boot-rail {
+  position: absolute;
+  left: 6%;
+  right: 6%;
+  top: -0.85rem;
+  height: 0.85rem;
+  border: 3px solid #c4a078;
+  border-bottom: none;
+  border-radius: 3px 3px 0 0;
+  box-shadow: 0 -2px 0 #8a6a48, inset 0 1px 0 rgba(255, 230, 200, 0.3);
+}
+
+.boot-rail::before,
+.boot-rail::after {
+  content: "";
+  position: absolute;
+  top: 100%;
+  width: 4px;
+  height: 1.6rem;
+  background: linear-gradient(180deg, #c4a078, #6a4a30);
+}
+
+.boot-rail::before {
+  left: 10%;
+}
+
+.boot-rail::after {
+  right: 10%;
+}
+
+.boot-bow {
+  position: absolute;
+  left: 50%;
+  top: -0.2rem;
+  width: min(70vw, 28rem);
+  height: 0.4rem;
+  transform: translateX(-50%);
+  background: linear-gradient(
+    90deg,
+    transparent,
+    #d4b896 10%,
+    #d4b896 90%,
+    transparent
+  );
+  opacity: 0.85;
+}
+
+.boot-vignette {
+  position: absolute;
+  inset: 0;
+  z-index: 7;
+  pointer-events: none;
+  background: radial-gradient(
+    ellipse 82% 78% at 50% 40%,
+    transparent 45%,
+    rgba(4, 10, 16, 0.5) 100%
+  );
+}
+
+/* —— HUD —— */
+.boot-hud {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 9;
+  padding: clamp(1rem, 3.5vw, 2rem);
+  padding-bottom: clamp(1.25rem, 4vw, 2.25rem);
+  display: grid;
+  gap: 0.4rem;
+  justify-items: center;
+  text-align: center;
+  background: linear-gradient(180deg, transparent, rgba(4, 10, 16, 0.55) 40%);
+  pointer-events: none;
+}
+
+.boot-hud > * {
+  pointer-events: auto;
+}
+
+.boot-role {
+  margin: 0;
+  font-family: "Cormorant Garamond", "Times New Roman", serif;
+  font-size: clamp(1.75rem, 4.5vw, 2.6rem);
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  color: #f0f7fc;
+  text-shadow: 0 2px 24px rgba(8, 24, 40, 0.55);
+}
+
+.boot-status {
+  margin: 0;
+  max-width: 26rem;
+  font-family: "Noto Sans SC", "Sora", sans-serif;
+  font-size: clamp(0.78rem, 1.8vw, 0.92rem);
+  font-weight: 300;
+  line-height: 1.55;
+  color: rgba(155, 176, 194, 0.85);
+}
+
+.boot-progress {
+  width: min(18rem, 70vw);
+  height: 1px;
+  margin-top: 0.45rem;
+  background: rgba(158, 196, 222, 0.16);
+  overflow: hidden;
+}
+
+.boot-progress-bar {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, #9ec4de, #e8a39a, #d4e8f5);
+  box-shadow: 0 0 10px rgba(158, 196, 222, 0.45);
+  transition: width 0.2s linear;
+}
+
+.boot-pct {
+  margin: 0.1rem 0 0;
+  font-family: "Sora", sans-serif;
+  font-size: 0.62rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: rgba(106, 132, 153, 0.85);
+}
+
+.boot-enter {
+  margin-top: 0.55rem;
+  padding: 0.7rem 1.55rem;
+  border: 1px solid rgba(212, 232, 245, 0.45);
+  background: color-mix(in srgb, #9ec4de 16%, transparent);
+  color: #f0f7fc;
+  font-family: "Cormorant Garamond", "Times New Roman", serif;
+  font-size: clamp(1rem, 2.4vw, 1.2rem);
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  cursor: pointer;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(8px);
+  transition: opacity 0.45s ease, transform 0.45s ease, border-color 0.25s,
+    background 0.25s, color 0.25s;
+}
+
+.boot-enter.is-visible {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateY(0);
+}
+
+.boot-enter:hover {
+  border-color: #d4e8f5;
+  background: color-mix(in srgb, #9ec4de 28%, transparent);
+  color: #fff;
+}
+
+.voyage-boot.is-ready .boot-progress-bar {
+  box-shadow: 0 0 16px rgba(232, 163, 154, 0.55);
+}
+
+.voyage-boot.is-ready .boot-pct {
+  color: #e8a39a;
+}
+
+@media (max-width: 640px) {
+  .boot-sea {
+    top: 44%;
+    bottom: 16%;
+    transform: perspective(520px) rotateX(54deg);
+  }
+
+  .boot-deck {
+    height: 24%;
+  }
+
+  .boot-horizon-scene {
+    top: 10%;
+    height: 46%;
+  }
+
+  .boot-island-layer {
+    width: min(92vw, 24rem);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .boot-flow,
+  .boot-swell,
+  .boot-wake,
+  .boot-glint,
+  .boot-deck,
+  .boot-island-img,
+  .boot-island-mist,
+  .boot-sky::before,
+  .boot-sky::after {
+    animation: none !important;
+  }
+
+  .boot-world,
+  .boot-island-layer,
+  .boot-progress-bar {
+    transition: none !important;
+  }
+}
